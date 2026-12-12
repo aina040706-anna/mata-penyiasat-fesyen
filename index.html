@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATA: PENYIASAT FESYEN — OPERASI BLUEPRINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --team-primary: #00e5ff;
+      --team-glow: rgba(0, 229, 255, 0.45);
+      --team-bg-tint: rgba(0, 229, 255, 0.08);
+      --navy-deep: #040914;
+      --navy-panel: #0a1428;
+      --accent-red: #ff2a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy-deep);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Animated Cyber Grid & Radar Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 24s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    /* Scanning laser line */
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 229, 255, 0.04) 50%,
+        transparent 100%
+      );
+      background-size: 100% 8px;
+      opacity: 0.55;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--team-primary), transparent);
+      box-shadow: 0 0 15px var(--team-primary);
+      animation: scanSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanSweep {
+      0%, 100% { top: 4%; opacity: 0.25; }
+      50% { top: 94%; opacity: 0.85; }
+    }
+
+    /* Hologram Card & Panels */
+    .holo-panel {
+      background: linear-gradient(145deg, rgba(10, 22, 44, 0.92), rgba(5, 12, 26, 0.96));
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(0, 229, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .holo-card {
+      background: rgba(12, 27, 54, 0.78);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .holo-card:hover {
+      border-color: var(--team-primary);
+      box-shadow: 0 0 20px var(--team-glow);
+      transform: translateY(-2px);
+    }
+
+    .team-border {
+      border-color: var(--team-primary) !important;
+      box-shadow: 0 0 18px var(--team-glow);
+    }
+
+    .team-text {
+      color: var(--team-primary);
+    }
+
+    /* Futuristic Buttons */
+    .btn-cyber {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.22s ease;
+      border: 1px solid var(--team-primary);
+      background: linear-gradient(135deg, rgba(0, 140, 255, 0.24), rgba(0, 229, 255, 0.14));
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+    }
+
+    .btn-cyber:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px var(--team-glow);
+      background: linear-gradient(135deg, rgba(0, 170, 255, 0.4), rgba(0, 229, 255, 0.28));
+    }
+
+    .btn-cyber:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-cyber-red {
+      border: 1px solid #ff2a5f;
+      background: linear-gradient(135deg, rgba(255, 42, 95, 0.28), rgba(180, 15, 55, 0.2));
+      box-shadow: 0 0 14px rgba(255, 42, 95, 0.25);
+    }
+
+    .btn-cyber-red:hover:not(:disabled) {
+      box-shadow: 0 0 24px rgba(255, 42, 95, 0.55);
+      background: linear-gradient(135deg, rgba(255, 42, 95, 0.42), rgba(200, 20, 65, 0.3));
+    }
+
+    /* Animations */
+    @keyframes floatHolo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-holo {
+      animation: floatHolo 3.6s ease-in-out infinite;
+    }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-sweep {
+      animation: radarSpin 6s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .animate-lock {
+      animation: pulseLock 2s ease-in-out infinite;
+    }
+
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .screen-enter {
+      animation: screenFadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake-error {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a5f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+  </style>
+</head>
+<body class="cyber-grid selection:bg-cyan-500 selection:text-slate-950">
+  <div class="scanline-overlay"></div>
+
+  <!-- TOP PERSISTENT AGENT HUD BAR -->
+  <header id="topHud" class="sticky top-0 z-30 border-b border-cyan-500/25 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Academy Emblem -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('screen-menu')">
+        <div class="w-9 h-9 rounded-xl border border-cyan-400/60 bg-cyan-500/10 flex items-center justify-center shadow-[0_0_12px_rgba(0,229,255,0.3)]">
+          <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="font-orbitron text-xs sm:text-sm font-extrabold tracking-wider text-white flex items-center gap-1.5">
+            <span>MATA</span>
+            <span class="text-cyan-400">//</span>
+            <span class="hidden sm:inline text-cyan-300">PENYIASAT FESYEN</span>
+          </div>
+          <div class="text-[10px] font-mono-tech text-slate-400 tracking-widest uppercase">
+            RBT TINGKATAN 1 • TOPIK 5.2
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Telemetry Pill (Visible after registration or anytime) -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div id="hudAgentBadge" class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-xs">
+          <span id="hudTeamDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span class="text-slate-400">EJEN:</span>
+          <span id="hudAgentName" class="font-orbitron font-bold text-white">REKRUT</span>
+          <span class="text-slate-600">|</span>
+          <span id="hudAgentRank" class="font-mono-tech text-cyan-300">Junior Agent</span>
+        </div>
+
+        <div id="hudProgressBadge" class="hidden md:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-xs font-mono-tech">
+          <span class="text-slate-400">FAIL:</span>
+          <span id="hudEvidenceCount" class="text-emerald-400 font-bold">0/5</span>
+        </div>
+
+        <!-- Quick Mission Control Button -->
+        <button id="hudMissionBtn" onclick="navigateTo('screen-missions')" class="hidden px-3 py-1.5 rounded-xl text-xs font-orbitron font-bold btn-cyber text-cyan-200">
+          KAWALAN MISI
+        </button>
+
+        <!-- Saidina Physical Companion Soundboard Toggle -->
+        <button onclick="openModal('modal-saidina-pad')" title="Papan Bunyi Pendamping Saidina Fesyen" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-orbitron font-bold border border-amber-400/50 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 transition flex items-center gap-1.5">
+          <span>🎲</span>
+          <span class="hidden sm:inline">SAIDINA PAD</span>
+        </button>
+
+        <!-- Audio Settings Button -->
+        <button onclick="openModal('modal-audio')" title="Tetapan Audio" class="p-2 rounded-xl border border-cyan-500/40 bg-slate-900/80 text-cyan-300 hover:border-cyan-400 transition">
+          <svg id="hudAudioIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main id="appContainer" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 relative z-10">
+    <!-- Screens are dynamically injected / switched here -->
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (AUDIO SETTINGS, CREDITS, LEARNING OBJECTIVES, SAIDINA PAD, SUMMARY) -->
+  <!-- ========================================================= -->
+
+  <!-- MODAL: AUDIO SETTINGS -->
+  <div id="modal-audio" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="holo-panel rounded-2xl max-w-md w-full p-6 relative border-cyan-400/50">
+      <div class="flex items-center justify-between border-b border-cyan-500/25 pb-3 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="text-cyan-400 text-lg">🔊</span>
+          <h3 class="font-orbitron font-bold text-base sm:text-lg text-white tracking-wide">TETAPAN SISTEM AUDIO</h3>
+        </div>
+        <button onclick="closeModal('modal-audio')" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- BGM Toggle -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-700/80">
+          <div>
+            <div class="font-semibold text-sm text-white">Muzik Latar Akademi (BGM)</div>
+            <div class="text-xs text-slate-400">Suasana elektronik penyiasatan futuristik</div>
+          </div>
+          <button id="btnToggleBgm" onclick="AudioEngine.toggleBgm()" class="px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-emerald-500/20 border border-emerald-400 text-emerald-300">
+            HIDUP (ON)
+          </button>
+        </div>
+
+        <!-- BGM Volume -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80">
+          <div class="flex justify-between text-xs mb-2">
+            <span class="text-slate-300 font-medium">Kelantangan Muzik Latar</span>
+            <span id="bgmVolLabel" class="font-mono-tech text-cyan-300 font-bold">45%</span>
+          </div>
+          <input id="bgmVolSlider" type="range" min="0" max="100" value="45" oninput="AudioEngine.setBgmVolume(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+        </div>
+
+        <!-- SFX Toggle -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-700/80">
+          <div>
+            <div class="font-semibold text-sm text-white">Kesan Bunyi Taktikal (SFX)</div>
+            <div class="text-xs text-slate-400">Isyarat pengesahan, kunci & dadu Saidina</div>
+          </div>
+          <button id="btnToggleSfx" onclick="AudioEngine.toggleSfx()" class="px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-emerald-500/20 border border-emerald-400 text-emerald-300">
+            HIDUP (ON)
+          </button>
+        </div>
+
+        <!-- SFX Volume -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80">
+          <div class="flex justify-between text-xs mb-2">
+            <span class="text-slate-300 font-medium">Kelantangan Kesan Bunyi</span>
+            <span id="sfxVolLabel" class="font-mono-tech text-cyan-300 font-bold">75%</span>
+          </div>
+          <input id="sfxVolSlider" type="range" min="0" max="100" value="75" oninput="AudioEngine.setSfxVolume(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+        </div>
+
+        <button onclick="AudioEngine.playSfx('confirm'); closeModal('modal-audio')" class="w-full py-3 rounded-xl font-orbitron font-bold text-sm btn-cyber text-white">
+          SAHKAN & SIMPAN TETAPAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEARNING OBJECTIVES -->
+  <div id="modal-objectives" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="holo-panel rounded-2xl max-w-2xl w-full p-6 relative max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-cyan-500/25 pb-3 mb-4">
+        <h3 class="font-orbitron font-bold text-base sm:text-lg text-cyan-300">OBJEKTIF PEMBELAJARAN • RBT TINGKATAN 1</h3>
+        <button onclick="closeModal('modal-objectives')" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <p class="text-sm text-slate-300 mb-4">
+        Berdasarkan <strong class="text-white">DSKP Reka Bentuk dan Teknologi (RBT) Tingkatan 1 — Standard Kandungan 5.2: Reka Bentuk Fesyen</strong>, murid dapat:
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+          <div class="font-orbitron text-cyan-400 font-bold mb-1">5.2.1 Takrif Reka Bentuk Fesyen</div>
+          <p class="text-slate-300">Mentakrifkan maksud reka bentuk fesyen serta membezakan jenis pakaian dan aksesori.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+          <div class="font-orbitron text-cyan-400 font-bold mb-1">5.2.2 Jenis Kaedah Cantuman</div>
+          <p class="text-slate-300">Menyenaraikan kaedah cantuman seperti jahitan, sulaman, tampalan (patchwork) dan lain-lain.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+          <div class="font-orbitron text-cyan-400 font-bold mb-1">5.2.3 Alatan & Bahan Fesyen</div>
+          <p class="text-slate-300">Mengenal pasti alatan mengukur, memotong, mendraf, menjahit, menanda serta bahan seperti fabrik, benang, felt, pengikat dan bahan sokongan.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/25">
+          <div class="font-orbitron text-cyan-400 font-bold mb-1">5.2.4 Elemen & Penghasilan</div>
+          <p class="text-slate-300">Menganalisis elemen garisan, bentuk, warna, tekstur serta 5 fasa penghasilan reka bentuk fesyen melalui integrasi papan permainan <strong class="text-amber-300">Saidina Fesyen</strong>.</p>
+        </div>
+      </div>
+      <button onclick="closeModal('modal-objectives')" class="mt-5 w-full py-2.5 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+        FAHAM & TUTUP
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: CREDITS / ABOUT -->
+  <div id="modal-credits" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="holo-panel rounded-2xl max-w-lg w-full p-6 relative">
+      <div class="flex items-center justify-between border-b border-cyan-500/25 pb-3 mb-4">
+        <h3 class="font-orbitron font-bold text-base sm:text-lg text-cyan-300">TENTANG INOVASI DUA-KOMPONEN</h3>
+        <button onclick="closeModal('modal-credits')" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-300">
+        <p>
+          <strong class="text-white">MATA: Penyiasat Fesyen — Operasi Blueprint</strong> merupakan aplikasi digital interaktif yang dibangunkan sebagai pasangan rasmi kepada permainan papan fizikal <strong class="text-amber-300">Saidina Fesyen</strong>.
+        </p>
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-cyan-500/25 text-xs space-y-1.5">
+          <div class="text-cyan-400 font-orbitron font-bold">ARKITEKTUR GAMIFIKASI HIBRID:</div>
+          <div>• <strong>Komponen 1 (Digital):</strong> Taklimat misi, pangkalan data interaktif RBT, pengesahan kod risikan & penjejakan pangkat ejen.</div>
+          <div>• <strong>Komponen 2 (Fizikal):</strong> Papan permainan <em>Saidina Fesyen</em> sebagai pentaksiran fizikal utama untuk mendapatkan jawapan dan kod misi.</div>
+        </div>
+        <p class="text-xs text-slate-400">
+          Direka khusus untuk pembelajaran berpusatkan murid RBT Tingkatan 1 (Topik 5.2 Reka Bentuk Fesyen) dengan antaramuka bertema akademi perisikan futuristik.
+        </p>
+      </div>
+      <button onclick="closeModal('modal-credits')" class="mt-5 w-full py-2.5 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+        KEMBALI KE MENU
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: SAIDINA FESYEN PHYSICAL COMPANION SOUNDBOARD -->
+  <div id="modal-saidina-pad" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="holo-panel rounded-2xl max-w-lg w-full p-6 relative border-amber-400/50">
+      <div class="flex items-center justify-between border-b border-amber-400/30 pb-3 mb-4">
+        <div>
+          <h3 class="font-orbitron font-bold text-base text-amber-300">🎲 KONSOL PENDAMPING SAIDINA FESYEN</h3>
+          <p class="text-xs text-slate-400">Kesan bunyi rasmi semasa bermain di atas papan fizikal</p>
+        </div>
+        <button onclick="closeModal('modal-saidina-pad')" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <!-- Virtual Dice Helper + Physical Action SFX -->
+      <div class="p-3.5 rounded-xl bg-slate-900/90 border border-amber-400/25 mb-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-400">Balingan Dadu Digital (Pilihan):</div>
+          <div id="companionDiceResult" class="font-orbitron text-xl font-black text-amber-300">SEDIA BALING</div>
+        </div>
+        <button onclick="rollCompanionDice()" class="px-4 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-amber-500/20 border border-amber-400 text-amber-200 hover:bg-amber-500/30 transition">
+          🎲 BALING DADU
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <button onclick="triggerSaidinaSfx('dice', 'Bunyi Balingan Dadu diaktifkan!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">🎲</span>
+          <div>
+            <div class="font-bold text-white">Baling Dadu</div>
+            <div class="text-[10px] text-slate-400">Giliran jalan</div>
+          </div>
+        </button>
+
+        <button onclick="triggerSaidinaSfx('move', 'Token Ejen bergerak di papan Saidina!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">♟️</span>
+          <div>
+            <div class="font-bold text-white">Gerak Token</div>
+            <div class="text-[10px] text-slate-400">Langkah petak</div>
+          </div>
+        </button>
+
+        <button onclick="triggerSaidinaSfx('buy', 'Studio Fesyen berjaya diperoleh!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">🏢</span>
+          <div>
+            <div class="font-bold text-white">Beli Studio</div>
+            <div class="text-[10px] text-slate-400">Hak milik fesyen</div>
+          </div>
+        </button>
+
+        <button onclick="triggerSaidinaSfx('rent', 'Transaksi sewa studio selesai!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-rose-400 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">💳</span>
+          <div>
+            <div class="font-bold text-white">Bayar Sewa</div>
+            <div class="text-[10px] text-slate-400">Transaksi digital</div>
+          </div>
+        </button>
+
+        <button onclick="triggerSaidinaSfx('opportunity', 'Kad Peluang Fesyen dibuka!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">🃏</span>
+          <div>
+            <div class="font-bold text-white">Kad Peluang</div>
+            <div class="text-[10px] text-slate-400">Bonus & kejutan</div>
+          </div>
+        </button>
+
+        <button onclick="triggerSaidinaSfx('challenge', 'Amaran! Kad Cabaran Saidina Fesyen!')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-red-500 text-left transition flex items-center gap-2.5">
+          <span class="text-lg">⚡</span>
+          <div>
+            <div class="font-bold text-white">Kad Cabaran</div>
+            <div class="text-[10px] text-slate-400">Soalan Misi RBT</div>
+          </div>
+        </button>
+      </div>
+
+      <div id="saidinaPadStatus" class="mt-3 text-center text-xs font-mono-tech text-amber-300 h-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MISSION SUMMARY (Used in Screen 12) -->
+  <div id="modal-summary" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div class="holo-panel rounded-2xl max-w-2xl w-full p-6 relative max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-cyan-500/25 pb-3 mb-4">
+        <h3 class="font-orbitron font-bold text-base sm:text-lg text-cyan-300">REKOD LOG RISIKAN & RINGKASAN MISI</h3>
+        <button onclick="closeModal('modal-summary')" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="summaryModalContent" class="space-y-3 text-xs sm:text-sm"></div>
+      <button onclick="closeModal('modal-summary')" class="mt-5 w-full py-2.5 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+        TUTUP REKOD
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl holo-panel border-cyan-400 shadow-lg text-xs sm:text-sm flex items-center gap-2.5">
+    <span id="toastIcon" class="text-lg">📡</span>
+    <span id="toastMessage" class="text-white font-medium"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API PROCEDURAL SYNTHESIZER ENGINE (BGM + 17 DISTINCT SFX)
+    // =========================================================================
+    const AudioEngine = (() => {
+      let ctx = null;
+      let bgmEnabled = true;
+      let sfxEnabled = true;
+      let bgmVolume = 0.45;
+      let sfxVolume = 0.75;
+      let bgmInterval = null;
+      let currentMood = 'menu'; // 'menu' | 'briefing' | 'mission' | 'final' | 'victory'
+      let stepIndex = 0;
+      let isInitialized = false;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        isInitialized = true;
+      }
+
+      function playTone(freq, type = 'sine', duration = 0.2, gainVal = 0.2, delay = 0, slideTo = null) {
+        if (!sfxEnabled && gainVal > 0) return;
+        try {
+          ensureContext();
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          }
+
+          const effectiveGain = gainVal * sfxVolume;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(Math.max(0.0001, effectiveGain), now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {
+          // Safe fallback if browser blocks before first gesture
+        }
+      }
+
+      function playNoiseBurst(duration = 0.12, gainVal = 0.15, delay = 0) {
+        if (!sfxEnabled) return;
+        try {
+          ensureContext();
+          const now = ctx.currentTime + delay;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1400, now);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(gainVal * sfxVolume, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        } catch (e) {}
+      }
+
+      // All 17 Mandatory Sound Effects
+      function playSfx(name) {
+        if (!sfxEnabled) return;
+        ensureContext();
+        switch (name) {
+          case 'click': // 1. Button click
+            playTone(980, 'sine', 0.06, 0.16, 0, 1320);
+            break;
+          case 'start': // 2. Start game
+            playTone(330, 'triangle', 0.16, 0.25, 0, 660);
+            playTone(495, 'sine', 0.22, 0.25, 0.1, 990);
+            playTone(660, 'sawtooth', 0.3, 0.16, 0.22, 1320);
+            break;
+          case 'register': // 3. Agent registration
+            playTone(523.25, 'sine', 0.12, 0.22, 0);
+            playTone(659.25, 'sine', 0.12, 0.22, 0.1);
+            playTone(783.99, 'triangle', 0.25, 0.25, 0.2);
+            break;
+          case 'briefing': // 4. Mission briefing alert
+            playTone(740, 'square', 0.09, 0.14, 0);
+            playTone(740, 'square', 0.09, 0.14, 0.14);
+            playTone(1110, 'sine', 0.22, 0.2, 0.28);
+            break;
+          case 'unlock': // 5. Mission unlock
+            playTone(440, 'triangle', 0.12, 0.22, 0);
+            playTone(554.37, 'triangle', 0.12, 0.22, 0.09);
+            playTone(659.25, 'triangle', 0.12, 0.22, 0.18);
+            playTone(880, 'sine', 0.32, 0.26, 0.27);
+            break;
+          case 'correct': // 6. Correct answer
+            playTone(523.25, 'triangle', 0.14, 0.26, 0);
+            playTone(659.25, 'triangle', 0.14, 0.26, 0.11);
+            playTone(783.99, 'triangle', 0.14, 0.26, 0.22);
+            playTone(1046.5, 'sine', 0.38, 0.3, 0.33);
+            break;
+          case 'wrong': // 7. Wrong answer
+            playTone(240, 'sawtooth', 0.18, 0.24, 0, 170);
+            playTone(185, 'sawtooth', 0.28, 0.24, 0.16, 130);
+            break;
+          case 'openRoom': // 8. Open mission room
+            playNoiseBurst(0.14, 0.14, 0);
+            playTone(300, 'sine', 0.25, 0.2, 0.02, 760);
+            break;
+          case 'evidence': // 9. Collect evidence
+            playTone(880, 'sine', 0.1, 0.22, 0);
+            playTone(1174.66, 'sine', 0.1, 0.22, 0.08);
+            playTone(1567.98, 'triangle', 0.24, 0.24, 0.16);
+            break;
+          case 'dice': // 10. Dice roll
+            for (let i = 0; i < 6; i++) {
+              playNoiseBurst(0.045, 0.18, i * 0.065);
+              playTone(350 + Math.random() * 450, 'triangle', 0.04, 0.12, i * 0.065);
+            }
+            break;
+          case 'move': // 11. Move board token
+            playTone(420, 'sine', 0.07, 0.2, 0, 560);
+            playTone(560, 'sine', 0.07, 0.2, 0.08, 680);
+            break;
+          case 'buy': // 12. Buy studio/property
+            playTone(587.33, 'triangle', 0.11, 0.24, 0);
+            playTone(880, 'sine', 0.26, 0.28, 0.11);
+            break;
+          case 'rent': // 13. Pay rent
+            playTone(620, 'sine', 0.1, 0.2, 0, 420);
+            playTone(420, 'triangle', 0.16, 0.2, 0.1, 310);
+            break;
+          case 'opportunity': // 14. Draw opportunity card
+            playNoiseBurst(0.08, 0.12, 0);
+            playTone(660, 'sine', 0.12, 0.2, 0.05);
+            playTone(990, 'triangle', 0.2, 0.22, 0.14);
+            break;
+          case 'challenge': // 15. Draw challenge card
+            playTone(520, 'sawtooth', 0.12, 0.2, 0);
+            playTone(780, 'sawtooth', 0.12, 0.2, 0.12);
+            playTone(1040, 'square', 0.22, 0.18, 0.24);
+            break;
+          case 'finalAlert': // 16. Final mission alert
+            playTone(440, 'sawtooth', 0.16, 0.22, 0, 880);
+            playTone(440, 'sawtooth', 0.16, 0.22, 0.22, 880);
+            playTone(220, 'square', 0.35, 0.2, 0.44);
+            break;
+          case 'victory': // 17. Mission completed fanfare
+            playTone(523.25, 'triangle', 0.15, 0.26, 0);
+            playTone(659.25, 'triangle', 0.15, 0.26, 0.14);
+            playTone(783.99, 'triangle', 0.15, 0.26, 0.28);
+            playTone(1046.5, 'triangle', 0.32, 0.3, 0.42);
+            playTone(783.99, 'sine', 0.16, 0.25, 0.76);
+            playTone(1046.5, 'sine', 0.55, 0.32, 0.94);
+            break;
+        }
+      }
+
+      // Procedural Background Music Sequencer
+      function playBgmNote(freq, type, duration, volScale = 0.08) {
+        if (!bgmEnabled || bgmVolume <= 0) return;
+        try {
+          ensureContext();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          const v = Math.max(0.0001, volScale * bgmVolume);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(v, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function startBgm(mood = currentMood) {
+        currentMood = mood;
+        if (bgmInterval) clearInterval(bgmInterval);
+
+        const patterns = {
+          menu: {
+            tempo: 360,
+            bass: [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83],
+            lead: [440, 0, 523.25, 0, 659.25, 587.33, 523.25, 0]
+          },
+          briefing: {
+            tempo: 420,
+            bass: [98, 98, 116.54, 98, 130.81, 116.54, 98, 87.31],
+            lead: [392, 0, 466.16, 0, 392, 349.23, 392, 0]
+          },
+          mission: {
+            tempo: 320,
+            bass: [110, 110, 146.83, 130.81, 110, 164.81, 146.83, 130.81],
+            lead: [659.25, 0, 587.33, 659.25, 783.99, 0, 659.25, 523.25]
+          },
+          final: {
+            tempo: 240,
+            bass: [110, 110, 110, 130.81, 146.83, 146.83, 164.81, 155.56],
+            lead: [880, 0, 830.61, 880, 987.77, 0, 1046.5, 987.77]
+          },
+          victory: {
+            tempo: 320,
+            bass: [130.81, 164.81, 196.0, 261.63, 196.0, 220.0, 246.94, 261.63],
+            lead: [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1174.66, 1318.51]
+          }
+        };
+
+        const active = patterns[currentMood] || patterns.menu;
+        bgmInterval = setInterval(() => {
+          if (!bgmEnabled || !isInitialized) return;
+          const idx = stepIndex % active.bass.length;
+          const bFreq = active.bass[idx];
+          const lFreq = active.lead[idx];
+          if (bFreq > 0) playBgmNote(bFreq, 'triangle', active.tempo / 1000 * 0.9, 0.11);
+          if (lFreq > 0) playBgmNote(lFreq, 'sine', active.tempo / 1000 * 0.75, 0.065);
+          stepIndex++;
+        }, active.tempo);
+      }
+
+      function setMood(mood) {
+        if (currentMood !== mood) {
+          startBgm(mood);
+        }
+      }
+
+      function toggleBgm() {
+        ensureContext();
+        bgmEnabled = !bgmEnabled;
+        const btn = document.getElementById('btnToggleBgm');
+        if (bgmEnabled) {
+          btn.textContent = 'HIDUP (ON)';
+          btn.className = 'px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-emerald-500/20 border border-emerald-400 text-emerald-300';
+          startBgm(currentMood);
+        } else {
+          btn.textContent = 'MATI (OFF)';
+          btn.className = 'px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-rose-500/20 border border-rose-400 text-rose-300';
+        }
+        updateHudAudioIcon();
+      }
+
+      function toggleSfx() {
+        ensureContext();
+        sfxEnabled = !sfxEnabled;
+        const btn = document.getElementById('btnToggleSfx');
+        if (sfxEnabled) {
+          btn.textContent = 'HIDUP (ON)';
+          btn.className = 'px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-emerald-500/20 border border-emerald-400 text-emerald-300';
+          playSfx('click');
+        } else {
+          btn.textContent = 'MATI (OFF)';
+          btn.className = 'px-4 py-1.5 rounded-xl font-orbitron text-xs font-bold bg-rose-500/20 border border-rose-400 text-rose-300';
+        }
+        updateHudAudioIcon();
+      }
+
+      function setBgmVolume(val) {
+        bgmVolume = Number(val) / 100;
+        document.getElementById('bgmVolLabel').textContent = `${val}%`;
+      }
+
+      function setSfxVolume(val) {
+        sfxVolume = Number(val) / 100;
+        document.getElementById('sfxVolLabel').textContent = `${val}%`;
+      }
+
+      function updateHudAudioIcon() {
+        const icon = document.getElementById('hudAudioIcon');
+        if (!bgmEnabled && !sfxEnabled) {
+          icon.classList.add('text-rose-400');
+          icon.classList.remove('text-cyan-300');
+        } else {
+          icon.classList.remove('text-rose-400');
+          icon.classList.add('text-cyan-300');
+        }
+      }
+
+      function unlockAndStart() {
+        ensureContext();
+        if (!bgmInterval) {
+          startBgm(currentMood);
+        }
+      }
+
+      return {
+        playSfx,
+        setMood,
+        toggleBgm,
+        toggleSfx,
+        setBgmVolume,
+        setSfxVolume,
+        unlockAndStart
+      };
+    })();
+
+    // =========================================================================
+    // 2. GAME STATE & RBT TINGKATAN 1 CURRICULUM DATA (TOPIK 5.2)
+    // =========================================================================
+    const TEAMS = [
+      { id: 'tekno', name: 'TERAS TEKNO', color: '#00e5ff', glow: 'rgba(0, 229, 255, 0.45)', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-400' },
+      { id: 'neuro', name: 'TERAS NEURO', color: '#facc15', glow: 'rgba(250, 204, 21, 0.45)', badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-400' },
+      { id: 'inviso', name: 'TERAS INVISO', color: '#94a3b8', glow: 'rgba(148, 163, 184, 0.45)', badge: 'bg-slate-400/20 text-slate-200 border-slate-300' },
+      { id: 'kombat', name: 'TERAS KOMBAT', color: '#ff2a5f', glow: 'rgba(255, 42, 95, 0.45)', badge: 'bg-rose-500/20 text-rose-300 border-rose-400' }
+    ];
+
+    const AVATARS = [
+      {
+        id: 'cyber-scout',
+        label: 'Ejen Peninjau Holo',
+        role: 'Pakar Analisis Tekstil',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><circle cx="40" cy="40" r="36" fill="#08162e" stroke="currentColor" stroke-width="2"/><path d="M24 58 C24 44, 56 44, 56 58" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="40" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="30" y="26" width="20" height="6" rx="3" fill="currentColor" opacity="0.8"/></svg>`
+      },
+      {
+        id: 'tech-weaver',
+        label: 'Ejen Arkitek Pola',
+        role: 'Pakar Struktur & Cantuman',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#08162e" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="29" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 60 L32 45 L48 45 L58 60" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="28" y1="29" x2="52" y2="29" stroke="#ff2a5f" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 'shadow-analyst',
+        label: 'Ejen Inviso Estetika',
+        role: 'Pakar Elemen & Warna',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><rect x="8" y="8" width="64" height="64" rx="18" fill="#08162e" stroke="currentColor" stroke-width="2"/><path d="M26 32 L40 18 L54 32 L40 42 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 62 C25 46, 55 46, 58 62" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 'vanguard-maker',
+        label: 'Ejen Prototaip Taktikal',
+        role: 'Pakar Alatan & Mock-Up',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 mx-auto"><circle cx="40" cy="40" r="35" fill="#08162e" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/><circle cx="40" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 58 L40 44 L56 58" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="36" cy="29" r="2" fill="currentColor"/><circle cx="44" cy="29" r="2" fill="currentColor"/></svg>`
+      }
+    ];
+
+    const MISSIONS = [
+      {
+        id: 1,
+        codeTag: 'OP-01',
+        screenId: 'screen-op1',
+        title: 'OPERASI 01: IDENTITI FESYEN',
+        shortTitle: 'Identiti Fesyen',
+        evidenceName: 'Serpihan Blueprint #01: Takrif & Klasifikasi Fesyen',
+        objective: 'Mentakrif maksud reka bentuk fesyen serta membezakan antara pakaian dan aksesori.',
+        storyline: 'Ejen, penceroboh telah mengunci fail definisi asas dalam arkib MATA. Untuk menyahsulit lapisan pertama Blueprint, anda mesti menyiasat perbezaan antara pakaian (penutup badan) dan aksesori (pelengkap gaya) menggunakan petak Zon Identiti Fesyen di papan Saidina Fesyen.',
+        saidinaInstruction: '1. Gerakkan token anda di papan fizikal SAIDINA FESYEN ke Zon Identiti Fesyen (Petak Kuning / Kad Cabaran 01).\n2. Jawab soalan mengenai maksud reka bentuk fesyen atau contoh pakaian vs aksesori.\n3. Dapatkan Kod Misi rasmi (atau masukkan istilah tepat RBT yang tertera pada kad jawapan Saidina Fesyen).',
+        requiredEvidence: 'Kod Pengesahan Identiti Fesyen (Contoh format: MATA-101 atau jawapan kata kunci)',
+        validAnswers: ['MATA-101', 'MATA101', '101', 'AKSESORI', 'PAKAIAN', 'GAYA', 'REKA BENTUK FESYEN'],
+        simCardQuestion: 'Kad Cabaran Saidina Fesyen #01: Jam tangan, tali pinggang, topi dan kerongsang dikategorikan sebagai apa dalam reka bentuk fesyen? (Kod Rasmi Kad: MATA-101)',
+        hint: 'Petunjuk MATA: Perkara yang dipakai sebagai pelengkap kepada pakaian untuk menyerlahkan gaya dipanggil AKSESORI. Kod kad Saidina ialah MATA-101.'
+      },
+      {
+        id: 2,
+        codeTag: 'OP-02',
+        screenId: 'screen-op2',
+        title: 'OPERASI 02: RISIKAN CANTUMAN',
+        shortTitle: 'Kaedah Cantuman',
+        evidenceName: 'Serpihan Blueprint #02: Matriks Teknik Cantuman',
+        objective: 'Mengenal pasti jenis kaedah cantuman seperti jahitan, sulaman, tampalan (patchwork) dan cantuman lain.',
+        storyline: 'Sistem pengimbas MATA mengesan beberapa teknik penyambungan fabrik pada sampel sut ejen yang dirampas. Siasat kaedah cantuman yang digunakan untuk mencantum dan menghias produk fesyen.',
+        saidinaInstruction: '1. Baling dadu dan berhenti di Zon Kaedah Cantuman / Studio Jahitan pada papan SAIDINA FESYEN.\n2. Cabut Kad Cabaran Cantuman dan padankan teknik cantuman dengan fungsinya.\n3. Rekodkan Kod Misi daripada kad jawapan Saidina Fesyen dan masukkan di terminal ini.',
+        requiredEvidence: 'Kod Pengesahan Cantuman (Contoh format: MATA-202 atau nama kaedah cantuman)',
+        validAnswers: ['MATA-202', 'MATA202', '202', 'JAHITAN', 'SULAMAN', 'TAMPALAN', 'PATCHWORK', 'GLUE', 'GLU'],
+        simCardQuestion: 'Kad Cabaran Saidina Fesyen #02: Apakah kaedah cantuman yang mencantumkan kepingan-kepingan fabrik pelbagai corak dan warna menjadi satu rekaan baharu? (Kod Rasmi Kad: MATA-202)',
+        hint: 'Petunjuk MATA: Teknik mencantum perca/kepingan fabrik pelbagai warna ialah TAMPALAN (atau PATCHWORK). Kod kad Saidina ialah MATA-202.'
+      },
+      {
+        id: 3,
+        codeTag: 'OP-03',
+        screenId: 'screen-op3',
+        title: 'OPERASI 03: PANGKALAN DATA ALATAN & BAHAN',
+        shortTitle: 'Alatan & Bahan',
+        evidenceName: 'Serpihan Blueprint #03: Inventori Alatan & Bahan Fesyen',
+        objective: 'Mengenal pasti bahan (fabrik, benang, felt, pengikat, lapik, pita perekat, elastik, kord, butang, hiasan) dan alatan (mengukur, memotong, mendraf, menjahit, menanda).',
+        storyline: 'Makmal Forensik MATA menemui kit peralatan dan bahan mentah di lokasi terakhir suspek. Anda perlu mengenal pasti fungsi alatan dan bahan tersebut melalui cabaran di papan Saidina Fesyen.',
+        saidinaInstruction: '1. Pergi ke Zon Gudang Alatan & Bahan pada papan fizikal SAIDINA FESYEN.\n2. Selesaikan tugasan mengenal pasti kategori alatan (mengukur/memotong/mendraf/menjahit/menanda) atau bahan fesyen.\n3. Masukkan Kod Pengesahan atau jawapan tepat pada terminal MATA.',
+        requiredEvidence: 'Kod Inventori Alatan & Bahan (Contoh format: MATA-303 atau nama alatan/bahan)',
+        validAnswers: ['MATA-303', 'MATA303', '303', 'KAIN FELT', 'FELT', 'PEMBARIS SESIKU', 'KAPUR PENANDA', 'PITA PENGUKUR', 'GUNTING FABRIK', 'PENETAS JAHITAN'],
+        simCardQuestion: 'Kad Cabaran Saidina Fesyen #03: Apakah nama bahan fabrik bukan tenun yang lembut, mudah dibentuk, dan tidak berbulu apabila dipotong (sering digunakan untuk kraf/aksesori)? (Kod Rasmi Kad: MATA-303)',
+        hint: 'Petunjuk MATA: Bahan tersebut ialah KAIN FELT (atau FELT). Kod kad Saidina ialah MATA-303.'
+      },
+      {
+        id: 4,
+        codeTag: 'OP-04',
+        screenId: 'screen-op4',
+        title: 'OPERASI 04: ANALISIS ELEMEN REKA BENTUK',
+        shortTitle: 'Analisis Elemen',
+        evidenceName: 'Serpihan Blueprint #04: Spektrum Garisan, Bentuk, Warna & Tekstur',
+        objective: 'Menganalisis elemen reka bentuk (garisan, bentuk, warna, tekstur) dan kesesuaiannya dengan produk fesyen.',
+        storyline: 'Blueprint yang dicuri mengandungi formula visual untuk mencipta pakaian yang sesuai dengan bentuk badan pemakai. Analisis bagaimana garisan, bentuk, warna dan tekstur mempengaruhi penampilan fesyen.',
+        saidinaInstruction: '1. Di papan fizikal SAIDINA FESYEN, masuki Zon Studio Estetika / Elemen Reka Bentuk.\n2. Jawab Kad Cabaran mengenai kesan elemen garisan, bentuk, warna atau tekstur pada pemakai.\n3. Masukkan Kod Analisis atau jawapan daripada papan Saidina Fesyen.',
+        requiredEvidence: 'Kod Analisis Elemen (Contoh format: MATA-404 atau nama elemen)',
+        validAnswers: ['MATA-404', 'MATA404', '404', 'GARISAN MENEGAK', 'GARISAN', 'BENTUK', 'WARNA', 'TEKSTUR'],
+        simCardQuestion: 'Kad Cabaran Saidina Fesyen #04: Jenis garisan manakah yang memberikan ilusi pemakai kelihatan lebih tinggi dan langsing? (Kod Rasmi Kad: MATA-404)',
+        hint: 'Petunjuk MATA: Garisan yang bergerak dari atas ke bawah memberi ilusi tinggi dan langsing iaitu GARISAN MENEGAK. Kod kad Saidina ialah MATA-404.'
+      },
+      {
+        id: 5,
+        codeTag: 'OP-05',
+        screenId: 'screen-op5',
+        title: 'OPERASI 05: BILIK KEBAL BAHAN & FASA PENGHASILAN',
+        shortTitle: 'Bilik Kebal & Fasa',
+        evidenceName: 'Serpihan Blueprint #05: Protokol 5 Fasa Penghasilan Fesyen',
+        objective: 'Menilai pemilihan bahan yang sesuai dan menyusun 5 fasa penghasilan reka bentuk fesyen mengikut urutan yang betul.',
+        storyline: 'Anda kini berada di pintu Bilik Kebal Utama! Sistem keselamatan memerlukan pengesahan tentang pemilihan bahan yang tepat serta urutan 5 fasa penghasilan reka bentuk fesyen sebelum Blueprint penuh dipulihkan.',
+        saidinaInstruction: '1. Lengkapkan pusingan terakhir ke Zon Bilik Kebal / Kilang Prototaip pada papan SAIDINA FESYEN.\n2. Susun atau nyatakan fasa penghasilan fesyen (Pemilihan tema → Kajian → Penjanaan idea → Pembinaan mock-up → Pengujian & penambahbaikan).\n3. Ambil Kod Bilik Kebal dan masukkan di bawah.',
+        requiredEvidence: 'Kod Bilik Kebal (Contoh format: MATA-505 atau fasa ke-4 MOCK-UP)',
+        validAnswers: ['MATA-505', 'MATA505', '505', 'MOCK-UP', 'MOCKUP', 'PEMBINAAN MOCK-UP', 'PEMILIHAN TEMA', 'PENGUJIAN DAN PENAMBAHBAIKAN'],
+        simCardQuestion: 'Kad Cabaran Saidina Fesyen #05: Selepas menjana idea lakaran, apakah fasa ke-4 dalam penghasilan reka bentuk fesyen sebelum pengujian dan penambahbaikan? (Kod Rasmi Kad: MATA-505)',
+        hint: 'Petunjuk MATA: Fasa ke-4 ialah PEMBINAAN MOCK-UP (model olokan). Kod kad Saidina ialah MATA-505.'
+      }
+    ];
+
+    const FINAL_MISSION = {
+      codeTag: 'OP-AKHIR',
+      screenId: 'screen-final',
+      title: 'OPERASI AKHIR: PEMULIHAN BLUEPRINT MATA',
+      objective: 'Menggabungkan kesemua 5 serpihan risikan dan menyahsulit Kod Induk Blueprint di papan Saidina Fesyen.',
+      storyline: 'AMARAN TAHAP TERTINGGI! Semua 5 serpihan Blueprint telah berjaya dikumpulkan ke dalam Teras Pemprosesan MATA. Namun, kunci utama masih terkunci oleh kod induk dari Papan Akhir Saidina Fesyen!',
+      saidinaInstruction: '1. Kumpulkan semua pemain di Petak Tamat / Pentas Peragaan Utama SAIDINA FESYEN.\n2. Selesaikan Cabaran Akhir Sintesis Reka Bentuk Fesyen (gabungan elemen, bahan, cantuman & fasa).\n3. Masukkan Kod Induk Pemulihan Blueprint untuk menyahsulit fail rahsia Akademi MATA!',
+      validAnswers: ['BLUEPRINT-MATA', 'BLUEPRINTMATA', 'MATA-999', '999', 'OPERASI BLUEPRINT', 'REKA BENTUK FESYEN'],
+      simCardQuestion: 'Kad Cabaran Akhir Saidina Fesyen: Gabungan harmoni antara elemen reka bentuk, teknik cantuman, dan pemilihan bahan dalam 5 fasa menghasilkan apa? (Kod Induk: BLUEPRINT-MATA atau MATA-999)',
+      hint: 'Petunjuk Terakhir: Masukkan kod induk kad akhir Saidina Fesyen iaitu BLUEPRINT-MATA atau MATA-999.'
+    };
+
+    // Database items for Operation 03
+    const DB_ITEMS = [
+      { cat: 'bahan', name: 'Fabrik', desc: 'Bahan utama menghasilkan pakaian/aksesori (contoh: kapas, denim, sutera, poliester).' },
+      { cat: 'bahan', name: 'Benang', desc: 'Digunakan untuk mencantumkan kepingan fabrik melalui jahitan tangan atau mesin.' },
+      { cat: 'bahan', name: 'Kain Felt', desc: 'Fabrik bukan tenun yang lembut, mudah dipotong, dan tidak berbulu pada bahagian tepi.' },
+      { cat: 'bahan', name: 'Pengikat (Zip / Velkro / Cangkuk)', desc: 'Berfungsi untuk mencantum, menutup dan membuka bahagian pakaian atau aksesori.' },
+      { cat: 'bahan', name: 'Lapik (Lining) & Bahan Sokongan', desc: 'Memberi bentuk, struktur, keselesaan dan ketahanan pada bahagian tertentu pakaian (contoh: lapik dalam kolar).' },
+      { cat: 'bahan', name: 'Elastik & Kord', desc: 'Elastik memberi regangan (pinggang seluar/skirt); kord digunakan sebagai tali pengikat atau hiasan.' },
+      { cat: 'bahan', name: 'Pita Perekat & Butang / Bahan Hiasan', desc: 'Pita perekat (fabri-tac/velkro) melekatkan bahan; manik, reben dan labuci menambah nilai estetika.' },
+      { cat: 'alatan', name: 'Alatan Mengukur', desc: 'Pita pengukur dan pembaris lurus digunakan untuk mengukur bahagian badan dan fabrik dengan tepat.' },
+      { cat: 'alatan', name: 'Alatan Mendraf', desc: 'Pembaris sesiku L dan pembaris melengkung digunakan untuk melakar pola asas pakaian.' },
+      { cat: 'alatan', name: 'Alatan Memotong', desc: 'Gunting fabrik, gunting kertas, dan penetas jahitan (untuk membuka jahitan silap).' },
+      { cat: 'alatan', name: 'Alatan Menanda', desc: 'Kapur penanda, roda surih, dan kertas karbon tukang jahit untuk memindahkan tanda pola ke fabrik.' },
+      { cat: 'alatan', name: 'Alatan Menjahit', desc: 'Jarum jahit tangan, jarum peniti, jidal (pelindung jari), dan mesin jahit.' }
+    ];
+
+    // Persistent Game State
+    const gameState = {
+      currentScreen: 'screen-menu',
+      agentName: 'Ejen Rekrut',
+      avatarId: 'cyber-scout',
+      teamId: 'tekno',
+      unlockedMission: 1, // 1 to 5, 6 = final unlocked
+      completedMissions: [], // array of mission ids 1..5
+      finalCompleted: false,
+      totalAttempts: 0,
+      correctAnswers: 0,
+      selectedBriefingId: 1,
+      showSimCard: false,
+      op3Filter: 'semua',
+      op4SelectedElement: 'garisan',
+      finalTimerSeconds: 0,
+      finalTimerInterval: null
+    };
+
+    // =========================================================================
+    // 3. NAVIGATION & UI HELPERS
+    // =========================================================================
+    function navigateTo(screenId, playSound = true) {
+      AudioEngine.unlockAndStart();
+      if (playSound) AudioEngine.playSfx('click');
+
+      if (gameState.finalTimerInterval && screenId !== 'screen-final') {
+        clearInterval(gameState.finalTimerInterval);
+        gameState.finalTimerInterval = null;
+      }
+
+      gameState.currentScreen = screenId;
+      gameState.showSimCard = false;
+
+      // Update BGM Mood based on screen
+      if (screenId === 'screen-menu' || screenId === 'screen-howto' || screenId === 'screen-register') {
+        AudioEngine.setMood('menu');
+      } else if (screenId === 'screen-briefing') {
+        AudioEngine.setMood('briefing');
+      } else if (screenId === 'screen-final') {
+        AudioEngine.setMood('final');
+      } else if (screenId === 'screen-completed') {
+        AudioEngine.setMood('victory');
+      } else {
+        AudioEngine.setMood('mission');
+      }
+
+      updateTopHud();
+      renderCurrentScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      AudioEngine.unlockAndStart();
+      AudioEngine.playSfx('click');
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      AudioEngine.playSfx('click');
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function showToast(msg, icon = '📡') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._timer);
+      banner._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    function applyTeamTheme(teamId) {
+      const team = TEAMS.find(t => t.id === teamId) || TEAMS[0];
+      document.documentElement.style.setProperty('--team-primary', team.color);
+      document.documentElement.style.setProperty('--team-glow', team.glow);
+      const dot = document.getElementById('hudTeamDot');
+      if (dot) dot.style.backgroundColor = team.color;
+    }
+
+    function calculateAgentRank() {
+      const done = gameState.completedMissions.length + (gameState.finalCompleted ? 1 : 0);
+      if (gameState.finalCompleted && gameState.totalAttempts <= 7) {
+        return 'MATA Master Agent';
+      } else if (gameState.finalCompleted || done >= 5) {
+        return 'Elite Design Agent';
+      } else if (done >= 2) {
+        return 'Fashion Intelligence Agent';
+      }
+      return 'Junior Agent';
+    }
+
+    function updateTopHud() {
+      const showAgentHud = !['screen-menu', 'screen-howto', 'screen-register'].includes(gameState.currentScreen);
+      const agentBadge = document.getElementById('hudAgentBadge');
+      const progressBadge = document.getElementById('hudProgressBadge');
+      const missionBtn = document.getElementById('hudMissionBtn');
+
+      if (showAgentHud) {
+        agentBadge.classList.remove('hidden');
+        agentBadge.classList.add('flex');
+        progressBadge.classList.remove('hidden');
+        progressBadge.classList.add('flex');
+        missionBtn.classList.remove('hidden');
+      } else {
+        agentBadge.classList.add('hidden');
+        progressBadge.classList.add('hidden');
+        missionBtn.classList.add('hidden');
+      }
+
+      document.getElementById('hudAgentName').textContent = gameState.agentName.toUpperCase();
+      document.getElementById('hudAgentRank').textContent = calculateAgentRank();
+      document.getElementById('hudEvidenceCount').textContent = `${gameState.completedMissions.length}/5`;
+      applyTeamTheme(gameState.teamId);
+    }
+
+    function triggerSaidinaSfx(type, message) {
+      AudioEngine.playSfx(type);
+      const status = document.getElementById('saidinaPadStatus');
+      if (status) status.textContent = message;
+      showToast(message, '🎲');
+    }
+
+    function rollCompanionDice() {
+      AudioEngine.playSfx('dice');
+      const resEl = document.getElementById('companionDiceResult');
+      let ticks = 0;
+      const anim = setInterval(() => {
+        const val = Math.floor(Math.random() * 6) + 1;
+        if (resEl) resEl.textContent = `DADU: ${val}`;
+        ticks++;
+        if (ticks >= 8) {
+          clearInterval(anim);
+          const finalVal = Math.floor(Math.random() * 6) + 1;
+          if (resEl) resEl.textContent = `LANGKAH: ${finalVal} PETAK`;
+          AudioEngine.playSfx('move');
+        }
+      }, 65);
+    }
+
+    // =========================================================================
+    // 4. SCREEN RENDERERS (ALL 12 SCREENS)
+    // =========================================================================
+    function renderCurrentScreen() {
+      const container = document.getElementById('appContainer');
+      switch (gameState.currentScreen) {
+        case 'screen-menu':
+          container.innerHTML = renderScreen1Menu();
+          break;
+        case 'screen-howto':
+          container.innerHTML = renderScreen2HowTo();
+          break;
+        case 'screen-register':
+          container.innerHTML = renderScreen3Register();
+          break;
+        case 'screen-missions':
+          container.innerHTML = renderScreen4MissionControl();
+          break;
+        case 'screen-briefing':
+          container.innerHTML = renderScreen5Briefing();
+          break;
+        case 'screen-op1':
+          container.innerHTML = renderScreen6Op1();
+          break;
+        case 'screen-op2':
+          container.innerHTML = renderScreen7Op2();
+          break;
+        case 'screen-op3':
+          container.innerHTML = renderScreen8Op3();
+          break;
+        case 'screen-op4':
+          container.innerHTML = renderScreen9Op4();
+          break;
+        case 'screen-op5':
+          container.innerHTML = renderScreen10Op5();
+          break;
+        case 'screen-final':
+          container.innerHTML = renderScreen11Final();
+          startFinalTimer();
+          break;
+        case 'screen-completed':
+          container.innerHTML = renderScreen12Completed();
+          break;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 1: MAIN MENU
+    // -------------------------------------------------------------------------
+    function renderScreen1Menu() {
+      return `
+        <section class="screen-enter relative holo-panel rounded-3xl p-6 sm:p-10 overflow-hidden border-cyan-400/40">
+          <div class="scan-beam"></div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Hero Copy & Controls -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono-tech text-xs tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span>SISTEM PERISIKAN AKADEMI MATA • RBT TINGKATAN 1</span>
+              </div>
+
+              <h1 class="font-orbitron text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                MATA: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500">PENYIASAT FESYEN</span>
+                <span class="block text-xl sm:text-2xl text-rose-400 mt-1 tracking-widest">— OPERASI BLUEPRINT —</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-cyan-200/90 font-medium">
+                Akademi Ejen Reka Bentuk | RBT Tingkatan 1 | Topik 5.2 Reka Bentuk Fesyen
+              </p>
+
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Blueprint reka bentuk fesyen berteknologi tinggi telah dicuri dan dipecahkan kepada 5 fail risikan sulit! Gabungkan kemahiran penyiasatan digital anda bersama permainan papan fizikal <strong class="text-amber-300">Saidina Fesyen</strong> untuk menjejak bukti dan memulihkan Blueprint tersebut.
+              </p>
+
+              <!-- Primary Action Buttons -->
+              <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                <button onclick="AudioEngine.playSfx('start'); navigateTo('screen-register', false)" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-orbitron font-extrabold text-sm sm:text-base btn-cyber text-white tracking-wider flex items-center justify-center gap-2.5">
+                  <span>▶ MULA MISI (START GAME)</span>
+                </button>
+
+                <button onclick="navigateTo('screen-howto')" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-orbitron font-bold text-xs sm:text-sm border border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition">
+                  🧭 CARA BERMAIN
+                </button>
+              </div>
+
+              <!-- Secondary Menu Controls -->
+              <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button onclick="openModal('modal-objectives')" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400 text-xs font-semibold text-cyan-200 transition">
+                  🎯 Objektif Pembelajaran
+                </button>
+                <button onclick="openModal('modal-audio')" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400 text-xs font-semibold text-cyan-200 transition">
+                  🔊 Tetapan Audio
+                </button>
+                <button onclick="openModal('modal-credits')" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400 text-xs font-semibold text-cyan-200 transition">
+                  ℹ️ Tentang Inovasi
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Original Hologram Agent Visual + Radar -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center animate-holo">
+                <!-- Animated Radar SVG -->
+                <svg viewBox="0 0 260 260" class="w-full h-full drop-shadow-[0_0_24px_rgba(0,229,255,0.35)]">
+                  <defs>
+                    <radialGradient id="holoGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#040914" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="130" cy="130" r="122" fill="url(#holoGrad)" stroke="#00e5ff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 6" />
+                  <circle cx="130" cy="130" r="92" fill="none" stroke="#00e5ff" stroke-opacity="0.25" stroke-width="1" />
+                  <circle cx="130" cy="130" r="60" fill="none" stroke="#ff2a5f" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                  <!-- Rotating Radar Sweep -->
+                  <g class="radar-sweep">
+                    <path d="M130,130 L130,10 A120,120 0 0,1 234,70 Z" fill="#00e5ff" fill-opacity="0.14" />
+                    <line x1="130" y1="130" x2="130" y2="10" stroke="#00e5ff" stroke-width="2" />
+                  </g>
+
+                  <!-- Original Futuristic Agent Silhouette + Fashion Blueprint Holos -->
+                  <circle cx="130" cy="86" r="24" fill="#081b38" stroke="#00e5ff" stroke-width="2.5" />
+                  <!-- Cyber Visor -->
+                  <path d="M112 82 L148 82 L144 92 L116 92 Z" fill="#00e5ff" opacity="0.85" />
+                  <line x1="118" y1="87" x2="142" y2="87" stroke="#ff2a5f" stroke-width="2" />
+
+                  <!-- Futuristic Tactical Jacket Silhouette -->
+                  <path d="M84 186 C86 135, 110 120, 130 120 C150 120, 174 135, 176 186 Z" fill="#0a2244" stroke="#00e5ff" stroke-width="2.5" />
+                  <path d="M114 122 L130 154 L146 122" fill="none" stroke="#38bdf8" stroke-width="2" />
+                  <polygon points="130,156 138,168 130,180 122,168" fill="#ff2a5f" opacity="0.9" />
+
+                  <!-- Hologram Projection Base -->
+                  <ellipse cx="130" cy="204" rx="68" ry="11" fill="none" stroke="#00e5ff" stroke-width="2" />
+                  <ellipse cx="130" cy="212" rx="46" ry="7" fill="none" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.5" />
+                </svg>
+
+                <div class="absolute -bottom-2 px-4 py-1 rounded-full bg-slate-900/95 border border-cyan-400/50 font-mono-tech text-[11px] text-cyan-300 tracking-widest">
+                  HOLO-EJEN AKTIF // ZON 5.2
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 2: HOW TO PLAY (TWO-COMPONENT INNOVATION FLOW)
+    // -------------------------------------------------------------------------
+    function renderScreen2HowTo() {
+      const steps = [
+        {
+          num: '01',
+          icon: '🖥️',
+          title: 'Baca Taklimat Misi Digital',
+          desc: 'Pilih operasi dalam sistem MATA dan teliti nota ringkas RBT 5.2 serta arahan tugasan.',
+          tag: 'KOMPONEN DIGITAL'
+        },
+        {
+          num: '02',
+          icon: '🎲',
+          title: 'Main Papan Saidina Fesyen',
+          desc: 'Baling dadu dan gerakkan token anda ke zon cabaran yang ditetapkan pada papan fizikal Saidina Fesyen.',
+          tag: 'KOMPONEN FIZIKAL'
+        },
+        {
+          num: '03',
+          icon: '🃏',
+          title: 'Selesaikan Cabaran & Ambil Kod',
+          desc: 'Jawab soalan/tugasan di papan fizikal untuk mendapatkan Kod Pengesahan atau jawapan tepat.',
+          tag: 'PENTAKSIRAN FIZIKAL'
+        },
+        {
+          num: '04',
+          icon: '🔐',
+          title: 'Sahkan Kod & Buka Misi Baharu',
+          desc: 'Kembali ke aplikasi digital, masukkan kod/jawapan, kumpul bukti dan buka operasi seterusnya!',
+          tag: 'PENGESAHAN MATA'
+        }
+      ];
+
+      return `
+        <section class="screen-enter holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/25 pb-4">
+            <div>
+              <div class="text-xs font-mono-tech text-cyan-400 uppercase tracking-widest">PROTOKOL OPERASI HIBRID</div>
+              <h2 class="font-orbitron text-2xl sm:text-3xl font-extrabold text-white mt-1">CARA BERMAIN: DIGITAL + SAIDINA FESYEN</h2>
+            </div>
+            <button onclick="navigateTo('screen-menu')" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-xs font-orbitron text-slate-200">
+              ← MENU UTAMA
+            </button>
+          </div>
+
+          <!-- Visual Cycle Banner -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900 to-amber-950/50 border border-cyan-400/30 text-center">
+            <div class="font-orbitron text-xs sm:text-sm font-bold text-cyan-200 tracking-wide">
+              KITARAN MISI BERTERUSAN:
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-200">1. TAKLIMAT DIGITAL</span>
+              <span class="text-cyan-400">➔</span>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200">2. CABARAN FIZIKAL SAIDINA</span>
+              <span class="text-amber-400">➔</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200">3. PENGESAHAN KOD DIGITAL</span>
+              <span class="text-emerald-400">➔</span>
+              <span class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200">4. MISI SETERUSNYA</span>
+            </div>
+          </div>
+
+          <!-- 4 Step Cards -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${steps.map(s => `
+              <div class="holo-card rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="font-orbitron text-2xl font-black text-cyan-400/80">${s.num}</span>
+                    <span class="text-2xl">${s.icon}</span>
+                  </div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-800 border border-cyan-500/30 font-mono-tech text-[10px] text-cyan-300 mb-2">
+                    ${s.tag}
+                  </span>
+                  <h3 class="font-orbitron font-bold text-base text-white mb-2">${s.title}</h3>
+                  <p class="text-xs text-slate-300 leading-relaxed">${s.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-slate-300">
+              <strong class="text-amber-300">Tip Ejen:</strong> Gunakan butang <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-orbitron text-xs">🎲 SAIDINA PAD</span> di bahagian atas skrin pada bila-bila masa untuk kesan bunyi dadu, gerak token, beli studio, dan kad cabaran!
+            </div>
+            <button onclick="AudioEngine.playSfx('start'); navigateTo('screen-register', false)" class="w-full sm:w-auto shrink-0 px-7 py-3.5 rounded-xl font-orbitron font-bold text-xs sm:text-sm btn-cyber text-white">
+              DAFTAR EJEN SEKARANG ➔
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 3: AGENT REGISTRATION
+    // -------------------------------------------------------------------------
+    function renderScreen3Register() {
+      return `
+        <section class="screen-enter holo-panel rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+          <div class="flex items-center justify-between border-b border-cyan-500/25 pb-4">
+            <div>
+              <div class="text-xs font-mono-tech text-cyan-400">PENGESAHAN IDENTITI REKRUT</div>
+              <h2 class="font-orbitron text-2xl sm:text-3xl font-extrabold text-white">PENDAFTARAN EJEN MATA</h2>
+            </div>
+            <button onclick="navigateTo('screen-menu')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300 hover:border-cyan-400">
+              ← KEMBALI
+            </button>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Agent Name Input -->
+            <div>
+              <label class="block font-orbitron text-xs font-bold text-cyan-300 uppercase tracking-wider mb-2">
+                1. Masukkan Nama Kod Ejen Anda
+              </label>
+              <input
+                id="inputAgentName"
+                type="text"
+                maxlength="22"
+                value="${gameState.agentName === 'Ejen Rekrut' ? '' : gameState.agentName}"
+                placeholder="Contoh: Ejen Aiman / Ejen Sara"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 focus:border-cyan-300 focus:outline-none text-white font-orbitron text-sm sm:text-base tracking-wide"
+              />
+            </div>
+
+            <!-- Avatar Selection -->
+            <div>
+              <label class="block font-orbitron text-xs font-bold text-cyan-300 uppercase tracking-wider mb-2">
+                2. Pilih Avatar Hologram Ejen
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${AVATARS.map(av => {
+                  const selected = gameState.avatarId === av.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectAvatar('${av.id}')"
+                      class="p-3.5 rounded-2xl text-center transition border ${selected ? 'bg-cyan-500/20 team-border text-white' : 'bg-slate-900/80 border-slate-700/80 text-slate-300 hover:border-cyan-500/50'}"
+                    >
+                      <div class="${selected ? 'team-text' : 'text-cyan-400'} mb-2">${av.svg}</div>
+                      <div class="font-orbitron font-bold text-xs">${av.label}</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">${av.role}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Team / Teras Selection -->
+            <div>
+              <label class="block font-orbitron text-xs font-bold text-cyan-300 uppercase tracking-wider mb-2">
+                3. Pilih Teras Akademi MATA
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${TEAMS.map(tm => {
+                  const selected = gameState.teamId === tm.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectTeam('${tm.id}')"
+                      class="p-3.5 rounded-2xl border transition flex items-center gap-2.5 ${selected ? 'bg-slate-900 team-border' : 'bg-slate-900/70 border-slate-700/80 hover:border-slate-500'}"
+                    >
+                      <span class="w-4 h-4 rounded-full shrink-0" style="background:${tm.color}; box-shadow: 0 0 10px ${tm.color};"></span>
+                      <span class="font-orbitron font-bold text-xs text-white">${tm.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3">
+              <button onclick="completeRegistration()" class="w-full py-4 rounded-2xl font-orbitron font-extrabold text-sm sm:text-base btn-cyber text-white tracking-wider">
+                SAHKAN PROFIL & MASUK KE KAWALAN MISI ➔
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectAvatar(id) {
+      AudioEngine.playSfx('click');
+      const currentInput = document.getElementById('inputAgentName');
+      if (currentInput && currentInput.value.trim()) {
+        gameState.agentName = currentInput.value.trim();
+      }
+      gameState.avatarId = id;
+      renderCurrentScreen();
+    }
+
+    function selectTeam(id) {
+      AudioEngine.playSfx('click');
+      const currentInput = document.getElementById('inputAgentName');
+      if (currentInput && currentInput.value.trim()) {
+        gameState.agentName = currentInput.value.trim();
+      }
+      gameState.teamId = id;
+      applyTeamTheme(id);
+      renderCurrentScreen();
+    }
+
+    function completeRegistration() {
+      const input = document.getElementById('inputAgentName');
+      const val = input ? input.value.trim() : '';
+      gameState.agentName = val || 'Ejen Nova';
+      AudioEngine.playSfx('register');
+      showToast(`Selamat datang ke Akademi MATA, ${gameState.agentName}!`, '🛡️');
+      navigateTo('screen-missions', false);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 4: MISSION CONTROL (HOLOGRAPHIC MAP)
+    // -------------------------------------------------------------------------
+    function renderScreen4MissionControl() {
+      const avatar = AVATARS.find(a => a.id === gameState.avatarId) || AVATARS[0];
+      const team = TEAMS.find(t => t.id === gameState.teamId) || TEAMS[0];
+      const totalDone = gameState.completedMissions.length + (gameState.finalCompleted ? 1 : 0);
+      const progressPct = Math.round((totalDone / 6) * 100);
+      const finalUnlocked = gameState.completedMissions.length >= 5;
+
+      return `
+        <section class="screen-enter space-y-6">
+          <!-- Agent Status Header Card -->
+          <div class="holo-panel rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-5">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-slate-900 border team-border flex items-center justify-center shrink-0 team-text">
+                ${avatar.svg}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md border text-[10px] font-orbitron font-bold ${team.badge}">${team.name}</span>
+                  <span class="text-xs font-mono-tech text-slate-400">PANGKAT: <strong class="text-cyan-300">${calculateAgentRank()}</strong></span>
+                </div>
+                <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold text-white mt-1">
+                  PUSAT KAWALAN MISI // ${gameState.agentName.toUpperCase()}
+                </h2>
+                <p class="text-xs text-slate-300 mt-0.5">
+                  Pilih operasi yang dibuka untuk membaca taklimat dan menjalankan cabaran pada papan fizikal <strong class="text-amber-300">Saidina Fesyen</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="w-full lg:w-72 p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-500/30">
+              <div class="flex justify-between text-xs font-mono-tech mb-1.5">
+                <span class="text-slate-400">PEMULIHAN BLUEPRINT</span>
+                <span class="text-cyan-300 font-bold">${progressPct}% (${totalDone}/6)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden p-0.5">
+                <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width:${progressPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Holographic Mission Nodes Grid -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${MISSIONS.map(m => {
+              const isCompleted = gameState.completedMissions.includes(m.id);
+              const isUnlocked = m.id <= gameState.unlockedMission;
+              let cardStyle = 'bg-slate-900/60 border-slate-800 opacity-70';
+              let statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 font-mono-tech text-[11px] animate-lock">🔒 TERKUNCI</span>`;
+
+              if (isCompleted) {
+                cardStyle = 'holo-card border-emerald-400/60 bg-emerald-950/20';
+                statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-mono-tech text-[11px]">✔ SELESAI</span>`;
+              } else if (isUnlocked) {
+                cardStyle = 'holo-card team-border';
+                statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-mono-tech text-[11px] animate-pulse">🔓 AKTIF</span>`;
+              }
+
+              return `
+                <div class="rounded-2xl p-5 border flex flex-col justify-between ${cardStyle}">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="font-orbitron text-xs font-black px-2.5 py-1 rounded-lg bg-slate-950 border border-cyan-500/30 text-cyan-300">
+                        ${m.codeTag}
+                      </span>
+                      ${statusBadge}
+                    </div>
+                    <h3 class="font-orbitron font-bold text-base text-white mb-1.5">${m.title}</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">${m.objective}</p>
+                  </div>
+
+                  <div>
+                    ${isUnlocked ? `
+                      <button onclick="openMissionBriefing(${m.id})" class="w-full py-3 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+                        ${isCompleted ? 'SEMAK SEMULA OPERASI ➔' : 'BUKA TAKLIMAT MISI ➔'}
+                      </button>
+                    ` : `
+                      <button disabled class="w-full py-3 rounded-xl font-orbitron font-bold text-xs bg-slate-950/80 border border-slate-800 text-slate-500 cursor-not-allowed">
+                        SELESAIKAN OPERASI 0${m.id - 1} DAHULU
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            <!-- FINAL OPERATION NODE -->
+            <div class="rounded-2xl p-5 border flex flex-col justify-between ${finalUnlocked ? 'holo-card border-rose-500/80 bg-rose-950/25 shadow-[0_0_25px_rgba(255,42,95,0.25)]' : 'bg-slate-900/60 border-slate-800 opacity-70'}">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-orbitron text-xs font-black px-2.5 py-1 rounded-lg bg-rose-950 border border-rose-500/50 text-rose-300">
+                    OPERASI AKHIR
+                  </span>
+                  ${gameState.finalCompleted
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-mono-tech text-[11px]">★ BLUEPRINT PULIH</span>`
+                    : finalUnlocked
+                      ? `<span class="px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-400 text-rose-200 font-mono-tech text-[11px] animate-pulse">⚡ SEDIA DILANCAR</span>`
+                      : `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 font-mono-tech text-[11px] animate-lock">🔒 PERLU 5 BUKTI</span>`
+                  }
+                </div>
+                <h3 class="font-orbitron font-bold text-base text-white mb-1.5">PEMULIHAN BLUEPRINT</h3>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                  Gabungkan kesemua 5 serpihan risikan dan nyahsulit Kod Induk akhir dari papan fizikal Saidina Fesyen.
+                </p>
+              </div>
+
+              <div>
+                ${finalUnlocked ? `
+                  <button onclick="openFinalBriefing()" class="w-full py-3 rounded-xl font-orbitron font-bold text-xs btn-cyber-red text-white">
+                    LANCARKAN OPERASI AKHIR ⚡
+                  </button>
+                ` : `
+                  <button disabled class="w-full py-3 rounded-xl font-orbitron font-bold text-xs bg-slate-950/80 border border-slate-800 text-slate-500 cursor-not-allowed">
+                    KUMPUL 5/5 BUKTI DAHULU
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- Evidence Vault Strip -->
+          <div class="holo-panel rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-orbitron text-sm font-bold text-cyan-300">🗄️ PETI BUKTI RISIKAN TERKUMPUL (${gameState.completedMissions.length}/5)</h3>
+              <span class="text-xs font-mono-tech text-slate-400">STATUS: ${gameState.completedMissions.length === 5 ? 'LENGKAP' : 'DALAM SIASATAN'}</span>
+            </div>
+            <div class="grid sm:grid-cols-5 gap-2.5">
+              ${MISSIONS.map(m => {
+                const collected = gameState.completedMissions.includes(m.id);
+                return `
+                  <div class="p-3 rounded-xl border text-xs ${collected ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200' : 'bg-slate-950/80 border-slate-800 text-slate-500'}">
+                    <div class="font-orbitron font-bold text-[11px] mb-1">${collected ? '✔ SERPIHAN 0' + m.id : '✖ FAIL SULIT 0' + m.id}</div>
+                    <div class="text-[11px] leading-snug">${collected ? m.evidenceName : 'Belum dinyahsulit'}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openMissionBriefing(missionId) {
+      gameState.selectedBriefingId = missionId;
+      AudioEngine.playSfx('briefing');
+      navigateTo('screen-briefing', false);
+    }
+
+    function openFinalBriefing() {
+      gameState.selectedBriefingId = 6;
+      AudioEngine.playSfx('finalAlert');
+      navigateTo('screen-briefing', false);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 5: MISSION BRIEFING
+    // -------------------------------------------------------------------------
+    function renderScreen5Briefing() {
+      const isFinal = gameState.selectedBriefingId === 6;
+      const mission = isFinal ? FINAL_MISSION : MISSIONS.find(m => m.id === gameState.selectedBriefingId);
+
+      return `
+        <section class="screen-enter holo-panel rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto space-y-6 border-cyan-400/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg font-orbitron text-xs font-black ${isFinal ? 'bg-rose-500/20 border border-rose-400 text-rose-300' : 'bg-cyan-500/20 border border-cyan-400 text-cyan-300'}">
+                TAKLIMAT MISI // ${mission.codeTag}
+              </span>
+              <span class="text-xs font-mono-tech text-slate-400">EJEN: ${gameState.agentName.toUpperCase()}</span>
+            </div>
+            <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300 hover:border-cyan-400">
+              ← KAWALAN MISI
+            </button>
+          </div>
+
+          <div>
+            <h2 class="font-orbitron text-2xl sm:text-3xl font-extrabold text-white">${mission.title}</h2>
+            <p class="text-xs sm:text-sm text-cyan-300 mt-1 font-medium">
+              Objektif Pembelajaran RBT: ${mission.objective}
+            </p>
+          </div>
+
+          <!-- Storyline Transmission -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border-l-4 ${isFinal ? 'border-rose-500' : 'border-cyan-400'} space-y-2">
+            <div class="font-orbitron text-xs font-bold ${isFinal ? 'text-rose-400' : 'text-cyan-400'} tracking-wider">
+              📡 TRANSMISI RISIKAN AKADEMI MATA:
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              "${mission.storyline}"
+            </p>
+          </div>
+
+          <!-- Physical Saidina Fesyen Integration Box -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-amber-950/25 border border-amber-400/50 space-y-2.5">
+            <div class="flex items-center gap-2 font-orbitron text-xs sm:text-sm font-bold text-amber-300">
+              <span>🎲 ARAHAN INTEGRASI PAPAN FIZIKAL SAIDINA FESYEN:</span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-100/90 whitespace-pre-line leading-relaxed">
+              ${mission.saidinaInstruction}
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <div class="text-xs text-slate-400">
+              Bukti Diperlukan: <strong class="text-white">${isFinal ? 'Kod Induk Blueprint Akhir' : mission.requiredEvidence}</strong>
+            </div>
+
+            <button onclick="AudioEngine.playSfx('openRoom'); navigateTo('${mission.screenId}', false)" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-orbitron font-extrabold text-xs sm:text-sm ${isFinal ? 'btn-cyber-red' : 'btn-cyber'} text-white tracking-wider">
+              MASUK BILIK OPERASI (START MISSION) ➔
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SHARED VERIFICATION TERMINAL COMPONENT FOR SCREENS 6 TO 11
+    // -------------------------------------------------------------------------
+    function renderVerificationTerminal(missionObj, isFinal = false) {
+      const isAlreadyDone = isFinal ? gameState.finalCompleted : gameState.completedMissions.includes(missionObj.id);
+      return `
+        <div id="verificationBox" class="holo-panel rounded-2xl p-5 sm:p-6 border-amber-400/40 space-y-4 mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🎲</span>
+              <div>
+                <h3 class="font-orbitron font-bold text-sm sm:text-base text-amber-300">INTEGRASI CABARAN FIZIKAL SAIDINA FESYEN</h3>
+                <p class="text-xs text-slate-400">Selesaikan cabaran di papan Saidina Fesyen, kemudian masukkan kod/jawapan di bawah.</p>
+              </div>
+            </div>
+
+            <!-- Built-in Teacher / Digital Fallback Simulation Card Toggle -->
+            <button onclick="toggleSimCard()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-[11px] font-mono-tech text-cyan-300 hover:border-cyan-300 transition">
+              ${gameState.showSimCard ? 'Sembunyikan Kad Simulasi' : '🃏 Simulasi Kad Saidina (Jika Tanpa Papan)'}
+            </button>
+          </div>
+
+          <!-- Explicit Physical Board Game Instructions -->
+          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs sm:text-sm text-amber-100 whitespace-pre-line leading-relaxed">
+            ${missionObj.saidinaInstruction}
+          </div>
+
+          <!-- Optional Digital Card Preview for Standalone Testing -->
+          ${gameState.showSimCard ? `
+            <div class="p-3.5 rounded-xl bg-cyan-950/60 border border-cyan-400/50 text-xs sm:text-sm text-cyan-100">
+              <div class="font-orbitron text-[11px] font-bold text-cyan-300 mb-1">PAPARAN KAD CABARAN SAIDINA FESYEN:</div>
+              <div>${missionObj.simCardQuestion}</div>
+            </div>
+          ` : ''}
+
+          <!-- Answer / Code Input Row -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="missionCodeInput"
+              type="text"
+              placeholder="Masukkan Kod Misi atau Jawapan Saidina Fesyen..."
+              onkeydown="if(event.key==='Enter') verifyMissionAnswer(${isFinal ? 6 : missionObj.id})"
+              class="flex-1 px-4 py-3.5 rounded-xl bg-slate-950 border border-cyan-500/40 focus:border-cyan-300 focus:outline-none text-white font-mono-tech text-sm uppercase"
+            />
+            <button onclick="verifyMissionAnswer(${isFinal ? 6 : missionObj.id})" class="px-6 py-3.5 rounded-xl font-orbitron font-bold text-xs sm:text-sm ${isFinal ? 'btn-cyber-red' : 'btn-cyber'} text-white shrink-0">
+              ✔ SAHKAN JAWAPAN (VERIFY)
+            </button>
+          </div>
+
+          <!-- Feedback & Hint Area -->
+          <div id="verifyFeedbackArea" class="hidden p-4 rounded-xl text-xs sm:text-sm"></div>
+
+          ${isAlreadyDone ? `
+            <div class="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs sm:text-sm text-emerald-200 font-semibold">✔ Operasi ini telah disahkan dan bukti telah direkodkan!</span>
+              <button onclick="navigateTo('${isFinal ? 'screen-completed' : 'screen-missions'}')" class="px-4 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400 font-orbitron text-xs font-bold text-white">
+                ${isFinal ? 'KE SKRIN KEJAYAAN ➔' : 'KE KAWALAN MISI ➔'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function toggleSimCard() {
+      AudioEngine.playSfx('opportunity');
+      gameState.showSimCard = !gameState.showSimCard;
+      renderCurrentScreen();
+    }
+
+    function verifyMissionAnswer(missionId) {
+      const inputEl = document.getElementById('missionCodeInput');
+      const feedbackEl = document.getElementById('verifyFeedbackArea');
+      const boxEl = document.getElementById('verificationBox');
+      if (!inputEl || !feedbackEl) return;
+
+      const raw = inputEl.value.trim().toUpperCase();
+      if (!raw) {
+        AudioEngine.playSfx('wrong');
+        feedbackEl.className = 'p-4 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 text-xs sm:text-sm';
+        feedbackEl.innerHTML = '⚠️ Sila masukkan kod misi atau jawapan daripada permainan papan <strong>Saidina Fesyen</strong> terlebih dahulu.';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      gameState.totalAttempts++;
+      const isFinal = missionId === 6;
+      const missionObj = isFinal ? FINAL_MISSION : MISSIONS.find(m => m.id === missionId);
+
+      // Flexible verification matching code or key RBT term
+      const isMatch = missionObj.validAnswers.some(ans => raw === ans || raw.includes(ans));
+
+      if (isMatch) {
+        gameState.correctAnswers++;
+        feedbackEl.className = 'p-4 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-100 text-xs sm:text-sm space-y-3';
+
+        if (!isFinal) {
+          if (!gameState.completedMissions.includes(missionId)) {
+            gameState.completedMissions.push(missionId);
+          }
+          if (gameState.unlockedMission < missionId + 1) {
+            gameState.unlockedMission = missionId + 1;
+          }
+          AudioEngine.playSfx('correct');
+          setTimeout(() => AudioEngine.playSfx('evidence'), 350);
+          setTimeout(() => AudioEngine.playSfx('unlock'), 700);
+          updateTopHud();
+
+          const nextLabel = missionId < 5 ? `TERUSKAN KE OPERASI 0${missionId + 1} ➔` : 'KE KAWALAN MISI (BUKA OPERASI AKHIR) ➔';
+          const nextAction = missionId < 5 ? `openMissionBriefing(${missionId + 1})` : `navigateTo('screen-missions')`;
+
+          feedbackEl.innerHTML = `
+            <div class="font-orbitron font-bold text-emerald-300 text-sm sm:text-base">✅ PENGESAHAN BERJAYA! BUKTI DIKUMPUL!</div>
+            <p><strong>${missionObj.evidenceName}</strong> telah berjaya dinyahsulit dan disimpan ke dalam pangkalan data Akademi MATA.</p>
+            <button onclick="${nextAction}" class="px-5 py-2.5 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+              ${nextLabel}
+            </button>
+          `;
+        } else {
+          gameState.finalCompleted = true;
+          if (gameState.finalTimerInterval) {
+            clearInterval(gameState.finalTimerInterval);
+            gameState.finalTimerInterval = null;
+          }
+          AudioEngine.playSfx('victory');
+          updateTopHud();
+
+          feedbackEl.innerHTML = `
+            <div class="font-orbitron font-bold text-emerald-300 text-sm sm:text-base">🏆 BLUEPRINT FESYEN BERJAYA DIPULIHKAN SEPENUHNYA!</div>
+            <p>Tahniah Ejen ${gameState.agentName}! Kesemua 5 fail risikan telah disatukan semula.</p>
+            <button onclick="navigateTo('screen-completed')" class="px-6 py-3 rounded-xl font-orbitron font-bold text-xs btn-cyber text-white">
+              LIHAT LAPORAN KEJAYAAN MISI ➔
+            </button>
+          `;
+        }
+        feedbackEl.classList.remove('hidden');
+      } else {
+        AudioEngine.playSfx('wrong');
+        boxEl.classList.remove('shake-error');
+        void boxEl.offsetWidth;
+        boxEl.classList.add('shake-error');
+
+        feedbackEl.className = 'p-4 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-100 text-xs sm:text-sm space-y-1.5';
+        feedbackEl.innerHTML = `
+          <div class="font-orbitron font-bold text-rose-300">❌ KOD / JAWAPAN TIDAK SEPADAN!</div>
+          <p>Semak semula kad soalan atau petak pada papan permainan fizikal <strong>Saidina Fesyen</strong> dan cuba lagi.</p>
+          <p class="text-amber-300 text-xs">💡 ${missionObj.hint}</p>
+        `;
+        feedbackEl.classList.remove('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 6: OPERATION 01 — FASHION IDENTITY
+    // -------------------------------------------------------------------------
+    function renderScreen6Op1() {
+      const m = MISSIONS[0];
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+              <div>
+                <span class="text-xs font-mono-tech text-cyan-400">FAIL RISIKAN 01 // TOPIK 5.2.1</span>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white">${m.title}</h2>
+              </div>
+              <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                ← KAWALAN MISI
+              </button>
+            </div>
+
+            <!-- Definition Banner -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-cyan-950/40 border border-cyan-400/35">
+              <div class="font-orbitron text-xs font-bold text-cyan-300 mb-1">📘 TAKRIF REKA BENTUK FESYEN (RBT TINGKATAN 1):</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <strong>Reka bentuk fesyen</strong> merupakan suatu proses atau bidang seni yang mengaplikasikan idea pada sesuatu reka bentuk atau rekaan pakaian dan aksesori.
+              </p>
+            </div>
+
+            <!-- Interactive Holographic Comparison: Pakaian vs Aksesori -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="holo-card rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-orbitron font-bold text-base text-cyan-300">🧥 KATEGORI A: PAKAIAN</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-[10px] font-mono-tech text-cyan-200">PENUTUP BADAN</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Penutup kepada badan dan anggota badan manusia untuk melindungi daripada cuaca, menjaga kesopanan serta menyerlahkan identiti.
+                </p>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">👕<div class="mt-1 font-medium">Baju / Kemeja</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">👖<div class="mt-1 font-medium">Seluar / Skirt</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">🧥<div class="mt-1 font-medium">Jaket / Baju Kurung</div></div>
+                </div>
+              </div>
+
+              <div class="holo-card rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-orbitron font-bold text-base text-rose-400">⌚ KATEGORI B: AKSESORI</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-[10px] font-mono-tech text-rose-200">PELENGKAP GAYA</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Benda yang dipakai oleh individu sebagai perhiasan atau tambahan kepada pakaian untuk melengkapkan gaya penampilan.
+                </p>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">🧢<div class="mt-1 font-medium">Topi / Skaf</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">⌚<div class="mt-1 font-medium">Jam / Gelang</div></div>
+                  <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">👜<div class="mt-1 font-medium">Beg / Tali Pinggang</div></div>
+                </div>
+              </div>
+            </div>
+
+            ${renderVerificationTerminal(m)}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 7: OPERATION 02 — FASHION INTELLIGENCE (JOINING TECHNIQUES)
+    // -------------------------------------------------------------------------
+    function renderScreen7Op2() {
+      const m = MISSIONS[1];
+      const techniques = [
+        {
+          name: 'Kaedah Jahitan',
+          badge: 'CANTUMAN UTAMA',
+          desc: 'Menggunakan jarum dan benang (jahitan tangan seperti jelujur, kia, sembat atau jahitan mesin) untuk mencantumkan kepingan fabrik dengan kukuh.',
+          svg: `<svg viewBox="0 0 120 40" class="w-full h-10"><line x1="10" y1="20" x2="110" y2="20" stroke="#00e5ff" stroke-width="3" stroke-dasharray="10 6"/><circle cx="10" cy="20" r="3" fill="#ff2a5f"/><circle cx="110" cy="20" r="3" fill="#ff2a5f"/></svg>`
+        },
+        {
+          name: 'Kaedah Sulaman',
+          badge: 'CANTUMAN & HIASAN',
+          desc: 'Teknik menjahit benang hiasan (seperti sulaman manik, riben, benang emas atau jahitan insang pari) di atas permukaan fabrik bagi mencantikkan rekaan.',
+          svg: `<svg viewBox="0 0 120 40" class="w-full h-10"><path d="M15 28 Q30 6 45 28 T75 28 T105 28" fill="none" stroke="#facc15" stroke-width="2.5"/><circle cx="30" cy="17" r="3" fill="#ff2a5f"/><circle cx="60" cy="17" r="3" fill="#00e5ff"/><circle cx="90" cy="17" r="3" fill="#ff2a5f"/></svg>`
+        },
+        {
+          name: 'Kaedah Tampalan (Patchwork)',
+          badge: 'CANTUMAN PERCA',
+          desc: 'Mencantumkan kepingan-kepingan fabrik pelbagai warna, corak dan bentuk menjadi satu corak baharu yang kreatif (contoh: pada beg atau jaket).',
+          svg: `<svg viewBox="0 0 120 40" class="w-full h-10"><rect x="20" y="6" width="26" height="28" fill="#0284c7" stroke="#fff" stroke-width="1"/><rect x="46" y="6" width="28" height="28" fill="#e11d48" stroke="#fff" stroke-width="1"/><rect x="74" y="6" width="26" height="28" fill="#0d9488" stroke="#fff" stroke-width="1"/></svg>`
+        },
+        {
+          name: 'Kaedah Cantuman Lain (Glu / Pita / Pengikat)',
+          badge: 'CANTUMAN TANPA BENANG',
+          desc: 'Menggunakan bahan pelekat seperti glu fabrik, pita perekat (velkro), butang, zip atau riben untuk menyambung bahan bukan fabrik atau aksesori.',
+          svg: `<svg viewBox="0 0 120 40" class="w-full h-10"><rect x="25" y="12" width="30" height="16" rx="4" fill="#334155" stroke="#00e5ff"/><rect x="65" y="12" width="30" height="16" rx="4" fill="#334155" stroke="#00e5ff"/><line x1="55" y1="20" x2="65" y2="20" stroke="#facc15" stroke-width="3"/></svg>`
+        }
+      ];
+
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+              <div>
+                <span class="text-xs font-mono-tech text-cyan-400">FAIL RISIKAN 02 // TOPIK 5.2.2</span>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white">${m.title}</h2>
+              </div>
+              <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                ← KAWALAN MISI
+              </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300">
+              Kaedah cantuman ialah proses menyambung, mencantum atau menyatukan kepingan fabrik dan bahan lain bagi menghasilkan produk reka bentuk fesyen. Klik kad untuk mengimbas setiap teknik:
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              ${techniques.map(t => `
+                <div onclick="AudioEngine.playSfx('click'); showToast('Mengimbas: ${t.name}', '🧵')" class="holo-card rounded-2xl p-5 cursor-pointer space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-orbitron font-bold text-sm sm:text-base text-white">${t.name}</h3>
+                    <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 font-mono-tech text-[10px] text-cyan-300">${t.badge}</span>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-950/90 border border-slate-800">${t.svg}</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${t.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            ${renderVerificationTerminal(m)}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 8: OPERATION 03 — TOOL & MATERIALS DATABASE
+    // -------------------------------------------------------------------------
+    function renderScreen8Op3() {
+      const m = MISSIONS[2];
+      const filtered = DB_ITEMS.filter(item => gameState.op3Filter === 'semua' || item.cat === gameState.op3Filter);
+
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+              <div>
+                <span class="text-xs font-mono-tech text-cyan-400">FAIL RISIKAN 03 // TOPIK 5.2.3</span>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white">${m.title}</h2>
+              </div>
+              <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                ← KAWALAN MISI
+              </button>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setOp3Filter('semua')" class="px-4 py-2 rounded-xl font-orbitron text-xs font-bold border ${gameState.op3Filter === 'semua' ? 'bg-cyan-500/25 border-cyan-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'}">
+                  SEMUA REKOD (${DB_ITEMS.length})
+                </button>
+                <button onclick="setOp3Filter('bahan')" class="px-4 py-2 rounded-xl font-orbitron text-xs font-bold border ${gameState.op3Filter === 'bahan' ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">
+                  🧶 BAHAN FESYEN (7)
+                </button>
+                <button onclick="setOp3Filter('alatan')" class="px-4 py-2 rounded-xl font-orbitron text-xs font-bold border ${gameState.op3Filter === 'alatan' ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">
+                  ✂️ ALATAN MENGUKUR-MENJAHIT (5)
+                </button>
+              </div>
+              <span class="text-xs font-mono-tech text-cyan-300">KLIK ITEM UNTUK IMBAS FUNGSI</span>
+            </div>
+
+            <!-- Database Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1">
+              ${filtered.map(item => `
+                <div onclick="AudioEngine.playSfx('click'); showToast('${item.name}: ${item.desc}', '🔬')" class="holo-card rounded-2xl p-4 cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="font-orbitron font-bold text-xs sm:text-sm text-white">${item.name}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono-tech uppercase ${item.cat === 'bahan' ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-300'}">
+                      ${item.cat}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            ${renderVerificationTerminal(m)}
+          </div>
+        </section>
+      `;
+    }
+
+    function setOp3Filter(cat) {
+      AudioEngine.playSfx('click');
+      gameState.op3Filter = cat;
+      renderCurrentScreen();
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 9: OPERATION 04 — DESIGN ANALYSIS (4 ELEMENTS)
+    // -------------------------------------------------------------------------
+    function renderScreen9Op4() {
+      const m = MISSIONS[3];
+      const elementsData = {
+        garisan: {
+          title: '1. Elemen Garisan (Menegak, Mendatar, Pepenjuru, Melengkung)',
+          notes: 'Garisan menegak memberi ilusi tinggi dan langsing. Garisan mendatar memberi ilusi lebar dan gempal. Garisan melengkung memberi kesan lembut dan feminin.',
+          productMatch: 'Sesuai untuk: Baju kemeja berjalur menegak bagi individu bertubuh rendah/gempal.',
+          overlaySvg: `<line x1="85" y1="55" x2="85" y2="165" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="100" y1="50" x2="100" y2="170" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="115" y1="55" x2="115" y2="165" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="6 4"/>`
+        },
+        bentuk: {
+          title: '2. Elemen Bentuk (Segi Empat, Jam Pasir, Tiga Segi, Tiga Segi Terbalik)',
+          notes: 'Pemilihan siluet pakaian mestilah sepadan dengan bentuk badan pemakai untuk menyeimbangkan bahagian bahu, pinggang dan pinggul.',
+          productMatch: 'Sesuai untuk: Jaket berstruktur atau skirt kembang A-line mengikut bentuk badan.',
+          overlaySvg: `<polygon points="72,52 128,52 114,110 132,168 68,168 86,110" fill="none" stroke="#facc15" stroke-width="2.5"/>`
+        },
+        warna: {
+          title: '3. Elemen Warna (Panas, Sejuk, Gelap, Cerah)',
+          notes: 'Warna gelap (hitam, biru tua) mengecilkan saiz visual pemakai. Warna cerah dan panas (merah, kuning) menonjolkan pemakai dan memberi ilusi lebih besar.',
+          productMatch: 'Sesuai untuk: Sut penyiasat gelap untuk penyamaran atau aksesori warna kontras.',
+          overlaySvg: `<circle cx="100" cy="105" r="42" fill="#ff2a5f" fill-opacity="0.22" stroke="#ff2a5f" stroke-width="2"/>`
+        },
+        tekstur: {
+          title: '4. Elemen Tekstur (Licin, Kasar, Berkilat, Lembut)',
+          notes: 'Tekstur fabrik dirasai melalui sentuhan dan penglihatan. Fabrik berkilat memantul cahaya (menampakkan saiz lebih besar), manakala fabrik lembut memberi keselesaan.',
+          productMatch: 'Sesuai untuk: Fabrik kapas lembut untuk pakaian harian; satin berkilat untuk majlis rasmi.',
+          overlaySvg: `<path d="M76 75 Q100 65 124 75 M76 95 Q100 85 124 95 M76 115 Q100 105 124 115 M76 135 Q100 125 124 135" fill="none" stroke="#34d399" stroke-width="2"/>`
+        }
+      };
+
+      const activeEl = elementsData[gameState.op4SelectedElement];
+
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+              <div>
+                <span class="text-xs font-mono-tech text-cyan-400">FAIL RISIKAN 04 // TOPIK 5.2.4</span>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white">${m.title}</h2>
+              </div>
+              <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                ← KAWALAN MISI
+              </button>
+            </div>
+
+            <!-- Interactive Garment Hologram Analyzer -->
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+              <!-- Garment Hologram Display -->
+              <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/35 flex flex-col items-center">
+                <div class="text-[11px] font-mono-tech text-cyan-400 mb-2">PENGIMBAS HOLOGRAM PAKAIAN MATA</div>
+                <svg viewBox="0 0 200 210" class="w-48 h-48">
+                  <!-- Futuristic Trench / Agent Coat Outline -->
+                  <path d="M70 42 L88 34 L100 48 L112 34 L130 42 L152 88 L136 96 L128 72 L134 176 L66 176 L72 72 L64 96 L48 88 Z" fill="#0f294a" stroke="#38bdf8" stroke-width="2" />
+                  ${activeEl.overlaySvg}
+                </svg>
+                <div class="mt-2 text-xs font-orbitron text-white uppercase">MOD IMBASAN: ${gameState.op4SelectedElement}</div>
+              </div>
+
+              <!-- Interactive Element Selector & Notes -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${['garisan', 'bentuk', 'warna', 'tekstur'].map(key => `
+                    <button
+                      onclick="selectOp4Element('${key}')"
+                      class="py-2.5 px-3 rounded-xl font-orbitron text-xs font-bold uppercase border transition ${gameState.op4SelectedElement === key ? 'bg-cyan-500/25 team-border text-white' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}"
+                    >
+                      ${key}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-2.5">
+                  <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">${activeEl.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeEl.notes}</p>
+                  <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-xs text-cyan-200">
+                    🎯 ${activeEl.productMatch}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            ${renderVerificationTerminal(m)}
+          </div>
+        </section>
+      `;
+    }
+
+    function selectOp4Element(key) {
+      AudioEngine.playSfx('click');
+      gameState.op4SelectedElement = key;
+      renderCurrentScreen();
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 10: OPERATION 05 — MATERIAL VAULT & 5 PRODUCTION PHASES
+    // -------------------------------------------------------------------------
+    function renderScreen10Op5() {
+      const m = MISSIONS[4];
+      const phases = [
+        { num: 'FASA 1', title: 'Pemilihan Tema', desc: 'Menentukan konsep utama rekaan (contoh: futuristik, tradisional, sukan, kasual).' },
+        { num: 'FASA 2', title: 'Kajian dan Penyelidikan', desc: 'Mengumpul maklumat trend semasa, jenis bahan sesuai, dan keperluan pengguna sasaran.' },
+        { num: 'FASA 3', title: 'Penjanaan Idea', desc: 'Menghasilkan beberapa lakaran perkembangan idea reka bentuk fesyen sebelum memilih lakaran terbaik.' },
+        { num: 'FASA 4', title: 'Pembinaan Mock-Up', desc: 'Membina model olokan (mock-up) bersaiz sebenar atau kecil menggunakan bahan gantian seperti kertas/fabrik murah.' },
+        { num: 'FASA 5', title: 'Pengujian dan Penambahbaikan', desc: 'Menguji keselesaan, kekukuhan cantuman dan rupa mock-up serta membuat pembaikan sebelum produk akhir.' }
+      ];
+
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 pb-4">
+              <div>
+                <span class="text-xs font-mono-tech text-cyan-400">FAIL RISIKAN 05 // BILIK KEBAL BAHAN & FASA</span>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white">${m.title}</h2>
+              </div>
+              <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                ← KAWALAN MISI
+              </button>
+            </div>
+
+            <!-- Material Selection Consideration -->
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 text-xs sm:text-sm text-slate-200">
+              <strong class="text-cyan-300 font-orbitron">PERTIMBANGAN PEMILIHAN BAHAN:</strong> Bahan yang dipilih mesti sesuai dengan fungsi produk, selesa dipakai, tahan lasak, mudah dicantum, dan menepati tema rekaan.
+            </div>
+
+            <!-- 5 Production Phases Pipeline -->
+            <div>
+              <h3 class="font-orbitron text-xs sm:text-sm font-bold text-amber-300 mb-3">
+                ⚙️ 5 FASA PENGHASILAN REKA BENTUK FESYEN (MENGIKUT URUTAN):
+              </h3>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                ${phases.map(p => `
+                  <div class="holo-card rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 font-orbitron text-[10px] font-bold text-cyan-300 mb-2">
+                        ${p.num}
+                      </span>
+                      <h4 class="font-orbitron font-bold text-xs sm:text-sm text-white mb-1.5">${p.title}</h4>
+                      <p class="text-[11px] text-slate-300 leading-relaxed">${p.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${renderVerificationTerminal(m)}
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 11: FINAL OPERATION — BLUEPRINT RECOVERY
+    // -------------------------------------------------------------------------
+    function renderScreen11Final() {
+      return `
+        <section class="screen-enter space-y-6">
+          <div class="holo-panel rounded-3xl p-6 sm:p-8 border-rose-500/60 shadow-[0_0_35px_rgba(255,42,95,0.2)] space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rose-500/30 pb-4">
+              <div>
+                <div class="inline-flex items-center gap-2 text-xs font-mono-tech text-rose-400">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  <span>OPERASI KLIMAKS AKADEMI MATA</span>
+                </div>
+                <h2 class="font-orbitron text-xl sm:text-3xl font-extrabold text-white mt-1">${FINAL_MISSION.title}</h2>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="px-3.5 py-2 rounded-xl bg-rose-950/70 border border-rose-500/50 font-mono-tech text-xs text-rose-200">
+                  ⏱️ MASA OPERASI: <span id="finalTimerDisplay" class="font-bold text-white">00:00</span>
+                </div>
+                <button onclick="navigateTo('screen-missions')" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-orbitron text-slate-300">
+                  ← KEMBALI
+                </button>
+              </div>
+            </div>
+
+            <!-- Review All 5 Collected Evidence Fragments -->
+            <div class="space-y-3">
+              <h3 class="font-orbitron text-xs sm:text-sm font-bold text-cyan-300">
+                🧩 SEMAKAN 5 SERPIHAN BLUEPRINT TERKUMPUL:
+              </h3>
+              <div class="grid sm:grid-cols-5 gap-2.5">
+                ${MISSIONS.map(m => `
+                  <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-400/50 text-xs">
+                    <div class="font-orbitron text-[10px] font-bold text-emerald-400">✔ ${m.codeTag} DISAHKAN</div>
+                    <div class="font-semibold text-white mt-1">${m.shortTitle}</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">${m.evidenceName}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Holographic Assembling Blueprint Preview -->
+            <div class="p-5 rounded-2xl bg-slate-950/90 border border-cyan-400/40 flex flex-col md:flex-row items-center gap-6">
+              <svg viewBox="0 0 220 140" class="w-52 h-36 shrink-0">
+                <rect x="8" y="8" width="204" height="124" rx="10" fill="#06152d" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <path d="M55 32 L72 24 L82 36 L92 24 L109 32 L122 65 L110 70 L104 54 L108 115 L56 115 L60 54 L54 70 L42 65 Z" fill="none" stroke="#00e5ff" stroke-width="2"/>
+                <circle cx="162" cy="54" r="18" fill="none" stroke="#facc15" stroke-width="1.8"/>
+                <line x1="142" y1="86" x2="188" y2="86" stroke="#ff2a5f" stroke-width="2"/>
+                <line x1="142" y1="98" x2="180" y2="98" stroke="#38bdf8" stroke-width="1.5"/>
+                <line x1="142" y1="110" x2="174" y2="110" stroke="#34d399" stroke-width="1.5"/>
+              </svg>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="font-orbitron font-bold text-rose-400">TERAS NYAHSULIT MENUNGGU KOD INDUK:</div>
+                <p class="text-slate-300 leading-relaxed">
+                  Semua 5 serpihan telah bersedia untuk dicantumkan. Selesaikan cabaran akhir pada papan fizikal <strong class="text-amber-300">Saidina Fesyen</strong> dan masukkan Kod Induk untuk melengkapkan pemulihan Blueprint!
+                </p>
+              </div>
+            </div>
+
+            ${renderVerificationTerminal(FINAL_MISSION, true)}
+          </div>
+        </section>
+      `;
+    }
+
+    function startFinalTimer() {
+      if (gameState.finalTimerInterval) clearInterval(gameState.finalTimerInterval);
+      gameState.finalTimerInterval = setInterval(() => {
+        gameState.finalTimerSeconds++;
+        const mins = String(Math.floor(gameState.finalTimerSeconds / 60)).padStart(2, '0');
+        const secs = String(gameState.finalTimerSeconds % 60).padStart(2, '0');
+        const el = document.getElementById('finalTimerDisplay');
+        if (el) el.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    // -------------------------------------------------------------------------
+    // SCREEN 12: MISSION COMPLETED
+    // -------------------------------------------------------------------------
+    function renderScreen12Completed() {
+      const rank = calculateAgentRank();
+      const avatar = AVATARS.find(a => a.id === gameState.avatarId) || AVATARS[0];
+      const team = TEAMS.find(t => t.id === gameState.teamId) || TEAMS[0];
+      const accuracy = gameState.totalAttempts > 0
+        ? Math.min(100, Math.round((gameState.correctAnswers / gameState.totalAttempts) * 100))
+        : 100;
+
+      return `
+        <section class="screen-enter holo-panel rounded-3xl p-6 sm:p-10 border-emerald-400/60 shadow-[0_0_40px_rgba(16,185,129,0.2)] space-y-8">
+          <!-- Victory Header -->
+          <div class="text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-orbitron text-xs font-bold tracking-widest">
+              ★ OPERASI BLUEPRINT SELESAI ★
+            </div>
+            <h1 class="font-orbitron text-3xl sm:text-5xl font-black text-white tracking-wide">
+              MISSION SUCCESS!
+            </h1>
+            <p class="text-sm sm:text-base text-cyan-200 max-w-2xl mx-auto">
+              Syabas, <strong class="text-white">${gameState.agentName}</strong>! Anda telah berjaya memulihkan Blueprint Reka Bentuk Fesyen Akademi MATA melalui gabungan penyiasatan digital dan papan permainan <strong>Saidina Fesyen</strong>.
+            </p>
+          </div>
+
+          <!-- Agent Achievement & Recovered Blueprint Showcase -->
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <!-- Agent Dossier Card -->
+            <div class="lg:col-span-6 p-6 rounded-2xl bg-slate-900/95 border team-border space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-slate-950 border team-border flex items-center justify-center team-text shrink-0">
+                  ${avatar.svg}
+                </div>
+                <div>
+                  <span class="px-2.5 py-0.5 rounded border text-[10px] font-orbitron font-bold ${team.badge}">${team.name}</span>
+                  <h2 class="font-orbitron text-xl font-extrabold text-white mt-1">${gameState.agentName.toUpperCase()}</h2>
+                  <div class="text-xs font-mono-tech text-amber-300 font-bold">PANGKAT AKHIR: ${rank}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Misi Diselesaikan</div>
+                  <div class="font-orbitron text-lg font-extrabold text-emerald-400 mt-0.5">6 / 6 OPERASI</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Ketepatan Pengesahan</div>
+                  <div class="font-orbitron text-lg font-extrabold text-cyan-300 mt-0.5">${accuracy}% (${gameState.correctAnswers}/${gameState.totalAttempts})</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Bukti Dikumpul</div>
+                  <div class="font-orbitron text-lg font-extrabold text-amber-300 mt-0.5">5 / 5 SERPIHAN</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <div class="text-slate-400">Pencapaian Topik</div>
+                  <div class="font-orbitron text-sm font-extrabold text-white mt-1">RBT 5.2 DIKUASAI</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recovered Full Fashion Blueprint Visual -->
+            <div class="lg:col-span-6 p-6 rounded-2xl bg-gradient-to-br from-cyan-950/60 via-slate-950 to-blue-950/60 border border-cyan-400/50 text-center space-y-3">
+              <div class="font-orbitron text-xs font-bold text-cyan-300 tracking-widest">
+                BLUEPRINT RASMI AKADEMI MATA // DIPULIHKAN
+              </div>
+              <svg viewBox="0 0 320 180" class="w-full max-w-sm mx-auto drop-shadow-[0_0_16px_rgba(0,229,255,0.4)]">
+                <rect x="6" y="6" width="308" height="168" rx="14" fill="#041024" stroke="#00e5ff" stroke-width="2"/>
+                <line x1="160" y1="16" x2="160" y2="164" stroke="#00e5ff" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+                <!-- Jacket Schematic -->
+                <path d="M55 34 L75 24 L86 38 L97 24 L117 34 L136 78 L120 84 L112 62 L118 146 L54 146 L60 62 L52 84 L36 78 Z" fill="#0c2d57" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="86" y1="38" x2="86" y2="146" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="86" cy="74" r="3" fill="#ff2a5f"/>
+                <circle cx="86" cy="96" r="3" fill="#ff2a5f"/>
+                <circle cx="86" cy="118" r="3" fill="#ff2a5f"/>
+                <!-- Technical Spec Notes -->
+                <text x="174" y="38" fill="#00e5ff" font-family="Orbitron" font-size="9" font-weight="bold">SPESIFIKASI RBT 5.2</text>
+                <text x="174" y="58" fill="#e2e8f0" font-family="Inter" font-size="8">✔ Pakaian & Aksesori Taktikal</text>
+                <text x="174" y="76" fill="#e2e8f0" font-family="Inter" font-size="8">✔ Cantuman: Jahitan & Sulaman</text>
+                <text x="174" y="94" fill="#e2e8f0" font-family="Inter" font-size="8">✔ Bahan: Fabrik, Felt & Pengikat</text>
+                <text x="174" y="112" fill="#e2e8f0" font-family="Inter" font-size="8">✔ Elemen: Garisan Menegak & Gelap</text>
+                <text x="174" y="130" fill="#34d399" font-family="Inter" font-size="8">✔ 5 Fasa Penghasilan Lengkap</text>
+                <rect x="174" y="140" width="122" height="18" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#34d399"/>
+                <text x="235" y="152" text-anchor="middle" fill="#6ee7b7" font-family="Orbitron" font-size="8" font-weight="bold">STATUS: DISAHKAN</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <button onclick="openSummaryModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-orbitron font-bold text-xs sm:text-sm border border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition">
+              📋 LIHAT RINGKASAN MISI
+            </button>
+            <button onclick="restartGame()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-orbitron font-bold text-xs sm:text-sm btn-cyber text-white">
+              🔄 MAIN SEMULA (PLAY AGAIN)
+            </button>
+            <button onclick="navigateTo('screen-menu')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-orbitron font-bold text-xs sm:text-sm bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 transition">
+              🏠 MENU UTAMA
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function openSummaryModal() {
+      const content = document.getElementById('summaryModalContent');
+      content.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-900 border border-cyan-500/30">
+          <div class="font-orbitron text-xs text-cyan-300 font-bold">PROFIL EJEN: ${gameState.agentName} (${calculateAgentRank()})</div>
+          <div class="text-xs text-slate-300 mt-1">Semua 5 bukti risikan RBT Tingkatan 1 (Topik 5.2 Reka Bentuk Fesyen) telah disahkan melalui integrasi papan fizikal Saidina Fesyen:</div>
+        </div>
+        ${MISSIONS.map(m => `
+          <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+            <div class="font-orbitron text-xs font-bold text-emerald-300">✔ ${m.title}</div>
+            <div class="text-xs text-slate-300 mt-0.5">${m.objective}</div>
+            <div class="text-[11px] font-mono-tech text-cyan-300 mt-1">Bukti: ${m.evidenceName}</div>
+          </div>
+        `).join('')}
+      `;
+      openModal('modal-summary');
+    }
+
+    function restartGame() {
+      AudioEngine.playSfx('start');
+      gameState.unlockedMission = 1;
+      gameState.completedMissions = [];
+      gameState.finalCompleted = false;
+      gameState.totalAttempts = 0;
+      gameState.correctAnswers = 0;
+      gameState.finalTimerSeconds = 0;
+      navigateTo('screen-missions', false);
+      showToast('Operasi baharu dimulakan semula!', '🔄');
+    }
+
+    // =========================================================================
+    // 5. INITIAL BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTopHud();
+      renderCurrentScreen();
+    });
+  </script>
+</body>
+</html>
